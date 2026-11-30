@@ -1,0 +1,46 @@
+Mission=1000 h  MTTR=8.0 h  transient share=0.3  seed=2026
+   rate     cfg trials   MTBF emp     +-CI    MTBF an   dev%  MTBF eff   dev%   R emp    R an   R eff    A emp
+  1e-04 Simplex   6000       9638      250      10000   -3.6     10000   -3.6  0.9055  0.9048  0.9048  0.99917
+  1e-04     TMR   4000       9651      211       8333   15.8      9762   -1.1  0.9818  0.9746  0.9817  0.99917
+  1e-04     5MR   2000       9798      247       7833   25.1      9762    0.4  0.9975  0.9926  0.9961  0.99918
+  1e-04     7MR   2000       9667      210       7595   27.3      9779   -1.1  0.9985  0.9977  0.9991  0.99917
+  2e-04 Simplex   6000       5011      125       5000    0.2      5000    0.2  0.8222  0.8187  0.8187  0.99841
+  2e-04     TMR   4000       4782      106       4167   14.8      4881   -2.0  0.9297  0.9133  0.9358  0.99833
+  2e-04     5MR   2000       4769      122       3917   21.8      4881   -2.3  0.9680  0.9555  0.9752  0.99833
+  2e-04     7MR   2000       4956      109       3798   30.5      4889    1.4  0.9930  0.9763  0.9900  0.99839
+  5e-04 Simplex   6000       1996       50       2000   -0.2      2000   -0.2  0.6067  0.6065  0.6065  0.99601
+  5e-04     TMR   4000       1927       42       1667   15.6      1952   -1.3  0.7210  0.6574  0.7267  0.99587
+  5e-04     5MR   2000       1936       48       1567   23.6      1952   -0.8  0.8000  0.6938  0.7986  0.99589
+  5e-04     7MR   2000       1955       44       1519   28.7      1956   -0.1  0.8380  0.7227  0.8473  0.99592
+  1e-03 Simplex   6000       1008       26       1000    0.8      1000    0.8  0.3740  0.3679  0.3679  0.99213
+  1e-03     TMR   4000        987       22        833   18.5       976    1.1  0.3990  0.3064  0.3929  0.99196
+  1e-03     5MR   2000        974       24        783   24.3       976   -0.2  0.4040  0.2636  0.4063  0.99185
+  1e-03     7MR   2000        980       21        760   29.0       978    0.2  0.4260  0.2303  0.4150  0.99190
+  2e-03 Simplex   6000        499       13        500   -0.1       500   -0.1  0.1372  0.1353  0.1353  0.98423
+  2e-03     TMR   4000        485       10        417   16.5       488   -0.6  0.0848  0.0500  0.0847  0.98378
+  2e-03     5MR   2000        481       12        392   22.8       488   -1.5  0.0585  0.0200  0.0563  0.98363
+  2e-03     7MR   2000        483       11        380   27.2       489   -1.2  0.0405  0.0083  0.0384  0.98370
+  5e-03 Simplex   6000        198        5        200   -1.0       200   -1.0  0.0048  0.0067  0.0067  0.96118
+  5e-03     TMR   4000        192        4        167   15.2       195   -1.7  0.0003  0.0001  0.0004  0.95999
+  5e-03     5MR   2000        192        5        157   22.8       195   -1.5  0.0000  0.0000  0.0000  0.96006
+  5e-03     7MR   2000        196        4        152   28.7       196   -0.0  0.0000  0.0000  0.0000  0.96069
+  1e-02 Simplex   6000        101        3        100    0.7       100    0.7  0.0000  0.0000  0.0000  0.92640
+  1e-02     TMR   4000         98        2         83   17.2        98    0.1  0.0000  0.0000  0.0000  0.92429
+  1e-02     5MR   2000         96        2         78   23.0        98   -1.3  0.0000  0.0000  0.0000  0.92331
+  1e-02     7MR   2000         97        2         76   27.3        98   -1.2  0.0000  0.0000  0.0000  0.92356
+
+'an' = textbook formula with the full lambda.  'eff' = transient-aware model: while more than K
+modules are healthy the voter MASKS a 36-s transient, so only permanent faults count; at exactly K
+healthy, any fault breaks the majority. Simulation matches 'eff' within the 95% CI -> fault model
+and voter validated. The textbook formula is pessimistic for NMR and exact for simplex.
+
+Recommendations at three operating points (mission 1000 h):
+  lambda=1e-04: Simplex=0.9055, TMR=0.9818, 5MR=0.9975, 7MR=0.9985
+  lambda=5e-04: Simplex=0.6067, TMR=0.7210, 5MR=0.8000, 7MR=0.8380
+  lambda=2e-03: Simplex=0.1372, TMR=0.0848, 5MR=0.0585, 7MR=0.0405
+  1e-4 (R_module=0.90): TMR cuts failure prob ~5x for 3x cost -> recommend TMR; 5MR only if safety integrity demands <1% failure.
+  5e-4 (R_module=0.61): still above the R=0.5 crossover but gains are small per added module -> TMR + scheduled repair, not higher NMR.
+  2e-3 (R_module=0.14<0.5): past the crossover, every NMR is WORSE than simplex -> redundancy without repair is wrong; shorten mission / repair / better parts.
+
+Plots: reliability_sweep.png, mtbf_sweep.png, availability_sweep.png
+CSV: sweep_results.csv

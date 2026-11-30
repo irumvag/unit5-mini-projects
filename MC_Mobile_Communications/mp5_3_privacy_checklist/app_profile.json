@@ -1,0 +1,22 @@
+{
+  "app": "FitPulse - hypothetical ad-supported fitness tracker (Android/iOS, users in EU, California, Brazil, India)",
+  "practices": [
+    {"id": "P1", "category": "precise_location", "purpose": "route mapping of runs", "consent": "bundled_terms",
+     "retention_days": 1095, "shared_with": ["AdNetworkX"], "sold": true, "sensitive": true},
+    {"id": "P2", "category": "health_heart_rate", "purpose": "workout analytics", "consent": "opt_in_dialog",
+     "retention_days": 365, "shared_with": [], "sold": false, "sensitive": true},
+    {"id": "P3", "category": "biometric_face_unlock_template", "purpose": "account login", "consent": "bundled_terms",
+     "retention_days": null, "shared_with": [], "sold": false, "sensitive": true},
+    {"id": "P4", "category": "contacts", "purpose": "find friends", "consent": "opt_in_dialog",
+     "retention_days": 30, "shared_with": [], "sold": false, "sensitive": false},
+    {"id": "P5", "category": "usage_analytics", "purpose": "product improvement", "consent": "opt_out_setting",
+     "retention_days": 730, "shared_with": ["AnalyticsCo"], "sold": false, "sensitive": false},
+    {"id": "P6", "category": "advertising_id", "purpose": "targeted advertising", "consent": "opt_out_setting",
+     "retention_days": 540, "shared_with": ["AdNetworkX"], "sold": true, "sensitive": false},
+    {"id": "P7", "category": "email_account", "purpose": "account management", "consent": "contract",
+     "retention_days": 365, "shared_with": [], "sold": false, "sensitive": false}
+  ],
+  "notice": {"privacy_policy": true, "plain_language": false, "lists_purposes": true,
+             "do_not_sell_link": false, "grievance_officer": false, "dpo_named": false},
+  "max_reasonable_retention_days": 730
+}

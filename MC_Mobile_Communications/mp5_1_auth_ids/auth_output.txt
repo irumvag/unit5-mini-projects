@@ -1,0 +1,37 @@
+======================================================================
+MP 5.1 PART A - Challenge-response authentication (AKA-style)
+======================================================================
+
+[1] Legitimate authentication
+  RAND (sent)          = 5d3ce9533ceac780...
+  Device RES (sent)    = 5083074308d8881e...
+  Network XRES (local) = 5083074308d8881e...
+  Match (compare_digest): True
+  Device session key   = 0ec3369331f3d704...
+  Network session key  = 0ec3369331f3d704...
+  Session keys identical: True
+  K on channel? False   Session key on channel? False
+  RES != session key (label separation): True
+
+[2] Attacker holds one (RAND, RES) pair and faces new RAND2
+  replay old RES           -> accepted: False
+  guess K by inspection    -> accepted: False
+  random 32-byte guess     -> accepted: False
+
+[Lab 1] Replay protection via used-RAND tracking
+  first use of RAND accepted: True
+  reuse of same RAND -> Network rejected: RAND reused (replay)
+  Real AKA uses SQN (sequence numbers) inside AUTN so the USIM itself rejects stale vectors.
+
+[Lab 3] Mutual authentication (network proves itself to device)
+  genuine network accepted by device: True
+  rogue base station -> Device rejected network: bad network token (fake base station?)
+  GSM A3 is one-way (network checks SIM only) -> IMSI-catcher risk; UMTS AKA added AUTN.
+
+[Lab 4] Simplifications vs real 5G AKA:
+  - No SUCI: identity is not concealed with ECIES public-key encryption
+  - No standardised MILENAGE/TUAK - plain HMAC-SHA256 instead
+  - No SQN, anonymity key (AK) or synchronisation-failure (AUTS) handling
+  - No key hierarchy (KAUSF -> KSEAF -> KAMF -> KgNB, NAS/RRC/UP keys)
+  - No serving-network binding / home-network confirmation (RES* / HXRES*)
+  - No ciphering or integrity protection of the following traffic

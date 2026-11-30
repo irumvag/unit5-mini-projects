@@ -1,0 +1,1659 @@
+<!doctype html>
+<!--[if lt IE 7 ]> <html dir="ltr" lang="fr" xmlns="http://www.w3.org/1999/xhtml" xml:lang="fr" class="ltr fr no-js ie ie6"> <![endif]-->
+<!--[if IE 7 ]> <html dir="ltr" lang="fr" xmlns="http://www.w3.org/1999/xhtml" xml:lang="fr" class="ltr fr no-js ie ie7"> <![endif]-->
+<!--[if IE 8 ]> <html dir="ltr" lang="fr" xmlns="http://www.w3.org/1999/xhtml" xml:lang="fr" class="ltr fr no-js ie ie8"> <![endif]-->
+<!--[if IE 9 ]> <html dir="ltr" lang="fr" xmlns="http://www.w3.org/1999/xhtml" xml:lang="fr" class="ltr fr no-js ie ie9"> <![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!--> 
+<html dir="ltr" lang="fr" xmlns="http://www.w3.org/1999/xhtml" xml:lang="fr" class="ltr fr no-js">
+ <!--<![endif]-->
+<head>
+<!-- Meta Tags -->
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="keywords" content="University of Rwanda">
+		
+		<meta name='copyright' content=''>
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<meta name="dcterms.rights" content="Developed by RUBERANZIZA Janvier" />		
+		<!-- Title -->
+        <title>University of Rwanda</title>
+		
+		<!-- Favicon -->
+        <link rel="icon" href="images/urlogo1.png">
+		         <link href="images/apple-touch-icon.png" rel="apple-touch-icon">
+        <!-- Favicon -->
+        <link href="img/favicon.ico" rel="icon">
+        <!-- Google Font -->
+		
+		<!-- Google Fonts -->
+		<link href="https://fonts.googleapis.com/css?family=Poppins:200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap" rel="stylesheet">
+
+		<!-- Bootstrap CSS -->
+		<link rel="stylesheet" href="css/bootstrap.min.css">
+		<!-- Nice Select CSS -->
+		<link rel="stylesheet" href="css/nice-select.css">
+		<!-- Font Awesome CSS -->
+        <link rel="stylesheet" href="css/font-awesome.min.css">
+		<!-- icofont CSS -->
+        <link rel="stylesheet" href="css/icofont.css">
+		<!-- Slicknav -->
+		<link rel="stylesheet" href="css/slicknav.min.css">
+		<!-- Owl Carousel CSS -->
+        <link rel="stylesheet" href="css/owl-carousel.css">
+		<!-- Datepicker CSS -->
+		<link rel="stylesheet" href="css/datepicker.css">
+		<!-- Animate CSS -->
+        <link rel="stylesheet" href="css/animate.min.css">
+		<!-- Magnific Popup CSS -->
+        <link rel="stylesheet" href="css/magnific-popup.css">
+		
+		<!-- Medipro CSS -->
+        <link rel="stylesheet" href="css/normalize.css">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/responsive.css">
+		
+		    <!-- Google Fonts: Inter, crisp white on brand background -->
+ <!-- Font Awesome 6 (free icons) -->
+
+		
+		
+		<style>
+
+        /* main container: semi-transparent glass effect on solid background but clean white text */
+        .stats-panel {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.12);   /* subtle glass, but main text will be white */
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            padding: 1.6rem 1.8rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.25), 0 2px 6px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.2s;
+        }
+
+        /* header area: "Quick figures" — all text WHITE yoou*/
+        .stats-header {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+        .stats-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -0.2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .stats-header h2 i {
+            color: #FFE6C7;   /* warm accent, stays readable */
+            font-size: 1.7rem;
+        }
+        .stats-header p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: 6px;
+            font-weight: 500;
+            background: rgba(0,0,0,0.1);
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            backdrop-filter: blur(2px);
+        }
+
+        /* ONE ROW grid: exactly 6 items */
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: stretch;
+            gap: 1.2rem;
+        }
+
+        /* each stat card — semi-transparent dark background with white text */
+        .stat-card {
+            flex: 1 1 0px;          /* equal distribution */
+            min-width: 130px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            padding: 1rem 0.6rem;
+            text-align: center;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 16px 24px -8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* icon style — pure white with soft opacity */
+        .stat-icon {
+            font-size: 1.9rem;
+            color: white;
+            margin-bottom: 0.6rem;
+            opacity: 0.95;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* main number — WHITE, bold */
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 0.25rem;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* label for the metric — white/off-white */
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 0.4px;
+            margin-bottom: 0rem;
+        }
+
+        /* optional micro description line */
+        .stat-note {
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.75);
+            margin-top: 0.35rem;
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.15);
+            padding: 0.15rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* responsive behavior: on smaller screens, wrap nicely */
+        @media (max-width: 850px) {
+            .stats-panel {
+                padding: 1.2rem;
+            }
+            .stat-number {
+                font-size: 1.9rem;
+            }
+            .stat-card {
+                min-width: 140px;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .stats-row {
+                gap: 0.9rem;
+            }
+            .stat-number {
+                font-size: 1.7rem;
+            }
+            .stat-card {
+                padding: 0.8rem 0.4rem;
+                min-width: 130px;
+            }
+            .stat-icon {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 580px) {
+            .stats-row {
+                justify-content: center;
+            }
+            .stat-card {
+                flex: 1 1 150px;
+                min-width: 135px;
+            }
+        }
+
+        /* footer: white text, slight transparency */
+        .stats-footer {
+            text-align: center;
+            margin-top: 1.6rem;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.8);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            font-weight: 500;
+        }
+        .stats-footer i {
+            margin-right: 4px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Entrance animation */
+        .stat-card {
+            animation: fadeSlideUp 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+            opacity: 0;
+            transform: translateY(8px);
+        }
+        @keyframes fadeSlideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .stat-card:nth-child(1) { animation-delay: 0.02s; }
+        .stat-card:nth-child(2) { animation-delay: 0.05s; }
+        .stat-card:nth-child(3) { animation-delay: 0.08s; }
+        .stat-card:nth-child(4) { animation-delay: 0.11s; }
+        .stat-card:nth-child(5) { animation-delay: 0.14s; }
+        .stat-card:nth-child(6) { animation-delay: 0.17s; }
+
+        /* any additional elements maintain white text */
+        .stats-panel * {
+            color-scheme: light;
+        }
+    </style>
+
+    </head>
+    <body>
+	
+		<!-- Preloader -->
+     
+        <!-- End Preloader -->
+		
+		<!-- Get Pro Button -->
+		
+	
+   <!-- Start Header-->
+  <!-- Header Area -->
+		<header class="header" >
+			<!-- Topbar -->
+			<div class="topbar">
+			  <a href=".">
+                       <img src="images/University of Rwanda - LOGO LANDSCAPE _RV Official.png" style="width: 500px;width: 12vw;min-width: 50px; position: absolute; left: 30px; top: 1px;">
+                       </a>
+				<div class="container">
+					<div class="row">
+						<div class="col-lg-3 col-md-5 col-12">
+							<!-- Contact -->
+													<!-- Start Logo -->
+				           
+						<!-- Start Logo -->
+                          <div>
+                      <!-- Other content in the grid -->
+                      
+                       <!-- Other content in the grid -->
+                       </div>
+						<!-- End Logo -->
+								
+						<!-- End Logo -->
+						<!-- Mobile Nav -->
+						<div class="mobile-nav">
+								
+						</div>
+								<!-- End Mobile Nav -->
+							<!-- End Contact -->
+						</div>
+						<div class="col-lg-9 col-md-7 col-12">
+							<!-- Top Contact -->
+							<ul class="top-contact">
+								<li><i class="fa fa-university"></i><a href="spip.php?page=college">Colleges</a></li>
+								<li><i class="fa fa-modx "></i><a href="spip.php?page=Centres-of-Excellences">Centres of Excellence</a></li>
+								
+								<li><i class="fa fa-book "></i><a href="https://library.ur.ac.rw/">Library</a></li>
+								<li><i class="fa fa-envelope"></i><a href="spip.php?page=mail-system">Emails</a></li>
+								
+							</ul>
+							
+							<!-- End Top Contact -->
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- End Topbar -->
+			<!-- Add some space here -->
+           <div class="space-between-topbar-and-content"></div>
+            <!-- End of space -->
+			
+			<!-- Header Inner -->
+			<div class="header-inner">
+				<div class="container">
+					<div class="inner">
+						<div class="row">
+					
+							<div class="col-lg-9 col-md-9 col-12">
+							
+								<div class="main-menu">
+    <nav class="navigation">
+        <ul class="nav menu">
+            <li><a href="#">&nbsp;&nbsp;ABOUT<i class="icofont-rounded-down"></i></a>
+                <ul class="dropdown">
+													<li><a href="spip.php?page=Our-history">Our story</a></li>
+													<li><a href="spip.php?page=vision-mission">Vision & Mission </a></li>
+													<li><a href="spip.php?page=governance">Governance structure</a></li>
+													<li><a href="spip.php?page=Current-leadership">Current leadership</a></li>
+													<li><a href="spip.php?page=Offices">Offices </a></li>
+													
+													<li><a href="spip.php?page=key-documents">Policies & Guidelines</a></li>
+													<li><a href="spip.php?page=our-network">Our Network </a></li>
+													
+			</ul>
+            </li>
+            <li><a href="spip.php?page=admissions">ADMISSIONS</a></li>
+            <li><a href="https://research.ur.ac.rw/">RESEARCH</a></li>
+            <li><a href="spip.php?page=news-and-events">NEWS AND EVENTS</a></li>
+            <!-- Add your new menu item after the previous one -->
+            <li><a href="spip.php?page=UR-Partners">PARTNERS</a></li>
+        </ul>
+    </nav>
+</div>
+<!--/ End Main Menu -->
+								
+								
+								
+							</div>
+							<div class="col-lg-3 col-12">
+								<nav class="navigation">				
+       <table class="table">
+       <tbody>
+       <tr style="border: 2px solid #00628b;">
+   
+    <td colspan="4" style="width: 300px;"> <!-- Adjust the width as needed -->
+
+	  <form action="spip.php?page=recherche" method="post" class="input-group">
+     <input NAME="recherche" Value="What are you looking for ?" onfocus="if(this.value=='What are you looking for ?'){this.value='';this.focus();};" onblur="if(this.value==''){this.value='What are you looking for ?';};"  type="text"  class="form-control rounded" placeholder="What are you looking for ?" aria-label="Search" aria-describedby="search-addon" />
+     <button type="submit" VALUE="Search" id="search" class="btn btn-outline-primary" data-mdb-ripple-init><i class="fa fa-search"></i></button>
+	 
+    </form>
+
+    </td>
+    </tr>
+    <tr >
+	  <td class="border-left-no"><a href="spip.php?page=students" style="color: #fff;"> Students</a></td>
+     <td class="border-left"><a href="spip.php?page=our-staff" style="color: #fff;">Staff</a></td>
+      <td class="border-left"><a href="https://elearning.ur.ac.rw/" target="_blank" style="color: #fff;"> eLearning</a></td>
+      <td class="border-left"><a href="spip.php?page=announcements" style="color: #fff;"> Announcements</a></td>
+    </tr>
+
+  </tbody>
+</table>								
+		</nav>	
+		</div>
+				
+			</div>
+					</div>
+				</div>
+			</div>
+			<!--/ End Header Inner -->
+			
+			
+		</header>
+		<!-- End Header Area -->  <!-- Finish header -->
+		
+		
+		<!-- Slider Area -->
+		
+<div class="video-container hidden-sm hidden-xs">
+    <video autoplay loop muted playsinline class="fullscreen-video">
+        <source src="videos/UniversityofRwanda.mp4" type="video/mp4" />
+        <!-- Add additional video sources if needed (WebM, Ogg, etc.) -->
+    </video>
+   
+      </div>
+		
+		
+		
+	
+	
+		<!--/ End Slider Area -->
+		
+		<!-- Start Schedule Area -->
+		
+		
+
+		
+		
+		<!--/End Start schedule Area -->
+		
+		
+		
+		<!-- Start Fun-facts -->
+		<div id="fun-facts" class="fun-facts section overlay">
+			<div class="container">
+				<div class="row">
+				
+				
+
+<div class="stats-panel">
+    <div class="stats-header">
+        <h2>
+            <i class="icofont icofont-chart-line"></i> 
+            Quick figures
+        </h2>
+        <p>Snapshot · Real-time indicators</p>
+    </div>
+
+    <!-- EXACTLY 6 STATISTICS in ONE ROW: 
+         1. Student population (33,344)
+         2. Colleges (7)
+         3. Undergraduate Programmes (202)
+         4. Postgraduate Programmes (242)
+         5. Masters Students (3300)
+         6. PhD Students (722)
+    -->
+    <div class="stats-row">
+        <!-- 1. Student population 33,344 -->
+        <div class="stat-card">
+            <div class="stat-icon"><i class="icofont icofont-group-students"></i></div>
+            <div class="stat-number">33,314</div>
+            <div class="stat-label">Student population</div>
+            <div class="stat-note"><i class="icofont icofont-globe"></i> vibrant campus</div>
+        </div>
+
+        <!-- 2. Colleges 7 -->
+        <div class="stat-card">
+            <div class="stat-icon"><i class="icofont icofont-university"></i></div>
+            <div class="stat-number">7</div>
+            <div class="stat-label">Colleges</div>
+            <div class="stat-note"><i class="fa fa-building"></i> academic hubs</div>
+        </div>
+
+        <!-- 3. Undergraduate Programmes 202 -->
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa fa-book"></i></div>
+            <div class="stat-number">202</div>
+            <div class="stat-label">Undergraduate Programmes</div>
+            <div class="stat-note"><i class="icofont icofont-graduate"></i> bachelor pathways</div>
+        </div>
+
+        <!-- 4. Postgraduate Programmes 242 -->
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fa fa-book"></i></div>
+            <div class="stat-number">242</div>
+            <div class="stat-label">Postgraduate Programmes</div>
+            <div class="stat-note"><i class="icofont icofont-graduate"></i> masters & doctoral</div>
+        </div>
+
+        <!-- 5. Masters Students 3,300 (value 3300) -->
+        <div class="stat-card">
+            <div class="stat-icon"><i class="icofont icofont-group-students"></i></div>
+            <div class="stat-number">3,490</div>
+            <div class="stat-label">Masters Students</div>
+            <div class="stat-note"><i class="icofont icofont-certificate"></i> advanced programs</div>
+        </div>
+
+        <!-- 6. PhD Students 722 -->
+        <div class="stat-card">
+            <div class="stat-icon"><i class="icofont icofont-group-students"></i></div>
+            <div class="stat-number">745</div>
+            <div class="stat-label">PhD Students</div>
+            <div class="stat-note"><i class="icofont icofont-degree"></i> research scholars</div>
+        </div>
+    </div>
+
+    <!-- footer: live date + note consistent with white/teal theme -->
+    <div class="stats-footer">
+        <span><i class="fa fa-calendar-alt"></i> <span id="liveDate"></span></span>
+        <span><i class="icofont icofont-chart-pie"></i> 6 key indicators · instant overview</span>
+        <span><i class="icofont icofont-dashboard"></i> updated dashboard</span>
+    </div>
+</div>
+
+
+
+
+
+
+				
+					
+					
+					
+				</div>
+			</div>
+			
+			
+			<!-- University Caption -->
+    <div class="university-caption">
+        <!-- Content for the university caption -->
+        <!-- ... -->
+		<h2>EDUCATE, LEARN & RESEARCH IN RWANDA <h2>
+       <h3>WITH UR AT THE FOREFRONT</h3>
+        <p>UR is actively pursuing solutions to urgent developmental challenges and is seeking meaningful, equitable, empowering, enlightening, and mutually beneficial partnerships to access global knowledge and expertise.</p>
+      
+    </div>
+			
+			
+			
+			
+			
+		</div>
+		<!--/ End Fun-facts -->
+		
+	
+		                <!-- Why Choose UR Start -->
+		
+    <section class="why" class="wow fadeInUp" style="background-color:#f1f1f1">
+      <div class="container">
+        <div class="row" style="margin-top: -49px;">
+          
+		   <!--  -->
+          <div id="choose" class="col-lg-12">
+             <h2 class="blue-txt fw_300" style="text-align:center;">Why Choose UR ?</h2>
+
+          </div>
+		   <!--    -->
+        
+        </div>
+      </div>
+    </section>
+
+        <!-- why End -->
+		
+		
+		
+	<section id="apply" class="apply_buttons uc-bg_gradient_blue">
+          <div class="container">
+
+  
+<div class="row">
+
+
+
+    <div class="col-sm-6 col-md-4">
+    <div class="thumbnail">
+	   
+
+       <img class="rounded mx-auto d-block" src="images/rise.png" alt="...">
+
+	  
+                    <div class="why_choose_wrapper">
+                   <h3 class="fw_700">
+				   <div style="margin-top:10px;">
+<a href="https://ur.ac.rw/?-We-are-on-the-rise-" style="color:#FFFFFF">
+                     WE’RE ON THE RISE
+					 </a>
+					 </div>
+
+					 </h3>
+                   </div>
+				   <p></P>
+				   
+      <div class="breakout_summary white-txt" style="font-size: 16px; text-align: center;">Ranked in the world’s top 100 young universities</div> 
+    </div>
+  </div>
+    <div class="col-sm-6 col-md-4">
+    <div class="thumbnail">
+      <img class="rounded mx-auto d-block" src="images/courses.png" alt="...">
+                    <div class="why_choose_wrapper">
+                   <h3 class="fw_700">
+				   <div style="margin-top:10px;">
+<a href="spip.php?page=Students-Testimonies" style="color:#FFFFFF">
+                     STUDENTS’ TESTIMONIES
+					 </a>
+					 </div>
+
+					 </h3>
+                   </div>
+		<p></P>
+      <div class="breakout_summary white-txt" style="font-size: 16px; text-align: center;">The courses offered by UR are rated highly by students</div>
+    </div>
+  </div>
+  
+    <div class="col-sm-6 col-md-4">
+    <div class="thumbnail">
+      <img class="rounded mx-auto d-block" src="images/facts.png" alt="...">
+                    <div class="why_choose_wrapper text-center">
+                   <h3 class="fw_700">
+				   <div style="margin-top:10px;">
+<a href="spip.php?page=facts-and-figures" style="color:#FFFFFF">
+                     FACTS & FIGURES
+					 </a>
+					 </div>
+
+					 </h3>
+                   </div>
+		<p></P>
+      <div class="breakout_summary white-txt" style="font-size: 16px; text-align: center;">The University of Rwanda is a public research university</div>
+    </div>
+  </div>
+  		      
+  
+</div>      
+ </div>
+        </section>
+		
+	<!-- End why choose UR -->	
+		
+		
+		<!-- Start DISCOVER UR -->
+
+		
+		<header class="header_core_mandate">
+                   
+			  <div class="container">
+			   <h3>
+          DISCOVER
+           </h3>
+		   <span class="bottom-bdr"></span>
+		   </div>
+        </header>	
+		
+		
+		
+		
+		
+		 <!-- Programmes Start -->
+	 <div class="widget-section-home  ">	
+	<section class="section first-section">
+            <div class="container-fluid">
+                <div class="masonry-blog clearfix">
+<div class="row">
+
+
+  <div class="col-xs-6 col-md-3">
+     <div class="thumbnail">
+      <a href=".">
+        <img src="images/AcademicPrograms.jpg" alt="image" style="width:100%">
+        <div class="caption">
+
+			 <div class="coremandate">
+		  Academic Programs
+		     </div>
+
+        </div>
+      </a>
+    </div>
+</div>
+
+
+
+  <div class="col-xs-6 col-md-3">
+     <div class="thumbnail">
+      <a href="https://applications.ur.ac.rw/">
+        <img src="images/Application guidelines001.jpg" alt="Lights" style="width:100%">
+        <div class="caption">
+
+		<div class="coremandate">
+		  Application Portal
+		  </div>
+
+        </div>
+      </a>
+    </div>
+</div>
+ 
+ 
+ 
+
+  
+  <div class="col-xs-6 col-md-3">
+     <div class="thumbnail">
+      <a href="https://research.ur.ac.rw/node/3" target="_blank">
+        <img src="images/Research publications001.jpg" alt="Lights" style="width:100%">
+        <div class="caption">
+
+		<div class="coremandate">
+		  Research Publication
+		  </div>
+
+        </div>
+      </a>
+    </div>
+</div>
+
+
+  <div class="col-xs-6 col-md-3">
+     <div class="thumbnail">
+      <a href="spip.php?rubrique43">
+        <img src="images/campus.png" alt="Lights" style="width:100%">
+        <div class="caption">
+
+			<div class="coremandate">
+		  Campuses
+		  </div>
+
+         
+        </div>
+      </a>
+    </div>
+</div>
+
+  
+
+
+
+</div>
+</div>
+</section>	
+
+</div>
+
+<!-- End DISCOVER UR -->
+
+
+
+	<!-- Start Blog Area -->
+		<section class="blog section" id="blog">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-12">
+						<div class="section-title">
+							<h2>News Updates</h2>
+							
+						</div>
+					</div>
+				</div>
+				<div class="row">
+				
+				 
+					<div class="col-lg-4 col-md-6 col-12">
+						<!-- Single Blog -->
+						<div class="single-news">
+							<div class="news-head">
+							<a href="./?Education-Minister-urges-nearly-5-000-graduates-to-embrace-creativity-and-drive">
+
+							<img  class="custom-image-news-updates"  alt="" src="IMG/logo/ur_graduation_2026.png" ></a>
+								
+							</div>
+							<div class="news-body">
+								<div class="news-content">
+									<div class="date">26-10-2026 </div>
+									<h2><a href="./?Education-Minister-urges-nearly-5-000-graduates-to-embrace-creativity-and-drive">Education Minister urges nearly 5,000 graduates to embrace creativity and drive key sectors </a></h2>
+									<p class="text">A total of 4,953 students graduated in the University of Rwanda’s Class of 2026 at a ceremony held at the College of Education, Rukara&nbsp;(…)</p>
+								</div>
+							</div>
+						</div>
+						<!-- End Single Blog -->
+					</div>
+					
+					<div class="col-lg-4 col-md-6 col-12">
+						<!-- Single Blog -->
+						<div class="single-news">
+							<div class="news-head">
+							<a href="./?UR-honoured-for-excellence-in-health-at-Mastercard-Foundation-AHEFT-ceremony-in">
+
+							<img  class="custom-image-news-updates"  alt="" src="IMG/logo/aheft_cover.png" ></a>
+								
+							</div>
+							<div class="news-body">
+								<div class="news-content">
+									<div class="date">25-09-2026 </div>
+									<h2><a href="./?UR-honoured-for-excellence-in-health-at-Mastercard-Foundation-AHEFT-ceremony-in">UR honoured for excellence in health at Mastercard Foundation-AHEFT ceremony in Accra </a></h2>
+									<p class="text">The University of Rwanda has been recognised for its contribution to strengthening health education, research, innovation and community&nbsp;(…)</p>
+								</div>
+							</div>
+						</div>
+						<!-- End Single Blog -->
+					</div>
+					
+					<div class="col-lg-4 col-md-6 col-12">
+						<!-- Single Blog -->
+						<div class="single-news">
+							<div class="news-head">
+							<a href="./?UR-Basketball-team-earns-promotion-to-division-one">
+
+							<img  class="custom-image-news-updates"  alt="" src="IMG/logo/basketball_.png" ></a>
+								
+							</div>
+							<div class="news-body">
+								<div class="news-content">
+									<div class="date">15-09-2026 </div>
+									<h2><a href="./?UR-Basketball-team-earns-promotion-to-division-one">UR Basketball team earns promotion to division one </a></h2>
+									<p class="text">The University of Rwanda basketball team has secured promotion to Division One, marking a significant milestone in the University’s&nbsp;(…)</p>
+								</div>
+							</div>
+						</div>
+						<!-- End Single Blog -->
+					</div>
+					
+				
+				
+				<div class="centered-div">
+				
+				
+				<div class="col-sm-12 all_news_updates">
+    <p id="all_news_updates_h2">
+        <a  href="spip.php?rubrique37">See All  News Updates&gt;</a>
+    </p>
+</div>
+</div>
+				
+				
+				
+				
+				
+				
+				
+				</div>
+				
+				
+
+				
+				
+				
+				
+				
+				
+				
+				
+			</div>
+			      
+				  
+			
+			
+			
+			
+			
+			
+		</section>
+		<!-- End Blog Area -->
+
+
+
+		<!-- Start Feautes -->
+
+		<!--/ End Feautes -->
+		
+		<!-- Start Fun-facts -->
+		
+		<!--/ End Fun-facts -->
+		
+		<!-- Latest in Research -->
+
+		<!--/ End Latest in Research -->
+		
+		
+			 <!-- Research News Start -->
+
+<header class="header_Research">
+                   
+			  <div class="container">
+			   <h3>
+          Latest in Research
+           </h3>
+		   <span class="bottom-bdr"></span>
+		   </div>
+</header>
+</div>
+
+
+<section class="section first-section">
+            <div class="container-fluid">
+                <div class="masonry-blog clearfix">
+				
+				
+				
+
+<div class="row">
+  
+  
+  
+  <div class="col-xs-6 col-md-3">
+     <div class="thumbnail">
+   <a href="./?Three-staff-earn-PhDs-advancing-solutions-to-Rwanda-s-health-and-environmental"><img  
+    alt="" src="IMG/logo/untitled-2-2.png" class="width:557px; height:373px; object-fit:cover;">
+		
+		
+        <div class="caption">
+		<span class="Research-label">Water Mgt &amp; Digital Health </span>
+		     
+			 
+          <p>Three staff earn PhDs, advancing solutions to Rwanda’s health and environmental&nbsp;(…)</p>
+		     
+        </div>
+		 </a>
+
+    </div>
+	
+</div>
+ 
+  
+  <div class="col-xs-6 col-md-3">
+     <div class="thumbnail">
+   <a href="./?DST-HIRWA-project-empowers-a-new-generation-of-health-data-scientists-in-Rwanda"><img  
+    alt="" src="IMG/logo/cover_photo_dst_hirwa.png" class="width:557px; height:373px; object-fit:cover;">
+		
+		
+        <div class="caption">
+		<span class="Research-label">Health Data</span>
+		     
+			 
+          <p>DST-HIRWA project empowers a new generation of health data scientists in Rwanda</p>
+		     
+        </div>
+		 </a>
+
+    </div>
+	
+</div>
+ 
+  
+  <div class="col-xs-6 col-md-3">
+     <div class="thumbnail">
+   <a href="./?New-study-shows-best-approach-to-combat-childhood-stunting-using-special"><img  
+    alt="" src="IMG/logo/cover_story-4.png" class="width:557px; height:373px; object-fit:cover;">
+		
+		
+        <div class="caption">
+		<span class="Research-label">Undernutrition </span>
+		     
+			 
+          <p>New study shows best approach to combat childhood stunting using special analysis&nbsp;(…)</p>
+		     
+        </div>
+		 </a>
+
+    </div>
+	
+</div>
+ 
+  
+  <div class="col-xs-6 col-md-3">
+     <div class="thumbnail">
+   <a href="./?PhD-research-seeks-to-transform-urban-organic-waste-into-sustainable"><img  
+    alt="" src="IMG/logo/cover_photo-2.png" class="width:557px; height:373px; object-fit:cover;">
+		
+		
+        <div class="caption">
+		<span class="Research-label">Agricultural innovation</span>
+		     
+			 
+          <p>PhD research seeks to transform urban organic waste into sustainable agricultural&nbsp;(…)</p>
+		     
+        </div>
+		 </a>
+
+    </div>
+	
+</div>
+ 
+ 
+ 
+
+		        <div class="col-sm-12 news_all">
+					<p>
+					<a id="all_News" href="spip.php?rubrique129">See All Research News &gt;</a>
+					</p>
+					</div>
+
+</div>
+</div>
+</section>	
+		
+ <!-- Research News End -->
+ 
+ 
+ <!-- Start Newsletter section -->
+		
+<section class="ur-insight">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <!-- LEFT: Cover Card -->
+      <div class="col-md-6">
+        <div class="ur-insight__card">
+          <img
+            src="images/ur-insight.jpg"
+            alt="UR Insight Newsletter Cover"
+            class="cover-photo"
+            onerror="this.style.display='none';document.getElementById('urPlaceholder').style.display='flex';"
+          />
+		  
+		   <br><br>
+
+
+          <div class="ur-insight__card-foot"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Text -->
+      <div class="col-md-6 ur-insight__content">
+        <div class="ur-insight__label">Monthly Publication</div>
+
+        <h2>The UR Insight;<em>a university newsletter</em></h2>
+
+        <p>
+          The UR Insight is our monthly newsletter, highlighting key events and
+          activities across the university. It showcases major achievements and
+          milestones in research and innovation, while also giving special
+          attention to student life.
+        </p>
+
+        <div class="newsletter-links">
+		
+  <a href="./?Education-Minister-urges-nearly-5-000-graduates-to-embrace-creativity-and-drive-2988">
+  
+    <span class="link-text">Latest issue</span>
+    <span class="link-border"></span>
+  </a>
+  <a href="spip.php?page=ur-newsletter">
+    <span class="link-text">Newsletter archives</span>
+    <span class="link-border"></span>
+  </a>
+  <a href="http://eepurl.com/jkK9Y2">
+    <span class="link-text">Subscribe</span>
+    <span class="link-border"></span>
+  </a>
+</div>
+		
+		<br><br><br><br>
+      </div>
+
+    </div>
+  </div>
+</section>
+		
+
+<!--/ End Newsletter section -->
+
+		<!-- Start Call to action -->
+
+		<!--/ End Call to action -->
+		
+		
+		
+		
+		
+		<!-- Events section Start -->
+		
+		
+		<h2 id="events_h2">
+	<i class="fa fa-calendar" style="font-size:34px"></i> Featured Events 
+</h2>
+
+
+	<div class="container">
+<div class="row">
+   
+
+
+
+   <div class="col-lg-4">
+        <div class="card card-margin">
+            <div class="card-header no-border">
+			<!-- Day WED or FRI -->
+                <h5 class="card-title"></h5>
+            </div>
+            <div class="card-body pt-0">
+                <div class="widget-49">
+                    <div class="widget-49-title-wrapper">
+                        <div class="widget-49-date-primary">
+						<!-- Dates  -->
+                           
+
+                                <span class="widget-49-date-day">15</span> <span class="widget-49-date-month">SEP</span>
+						
+						
+						</div>
+                        <div class="widget-49-meeting-info">
+						            <!-- Location  and Hours -->
+						
+                                       15<sup>th</sup>-16<sup>th</sup>September,2026
+                         
+							
+                        </div>
+                    </div>
+                    <ul class="widget-49-meeting-points">
+					                <!-- Event title -->
+                        <li class="widget-49-meeting-item"><span>TELLS CONFERENCE </span></li>
+
+                    </ul>
+                    <div class="widget-49-meeting-action">
+                        <a href="./?TELLS-CONFERENCE" class="btn btn-sm btn-flash-border-primary">More Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+	
+
+   <div class="col-lg-4">
+        <div class="card card-margin">
+            <div class="card-header no-border">
+			<!-- Day WED or FRI -->
+                <h5 class="card-title"><p>MON</p></h5>
+            </div>
+            <div class="card-body pt-0">
+                <div class="widget-49">
+                    <div class="widget-49-title-wrapper">
+                        <div class="widget-49-date-primary">
+						<!-- Dates  -->
+                           
+
+                                <span class="widget-49-date-day">15</span> <span class="widget-49-date-month">JUN</span>
+						
+						
+						</div>
+                        <div class="widget-49-meeting-info">
+						            <!-- Location  and Hours -->
+						
+                                       <span class="widget-49-pro-title"> Kigali, Rwanda</span> <span class="widget-49-meeting-time">8:30 AM to 17:00  PM</span>
+                         
+							
+                        </div>
+                    </div>
+                    <ul class="widget-49-meeting-points">
+					                <!-- Event title -->
+                        <li class="widget-49-meeting-item"><span>4<sup>th</sup> International Conference on "Re-shaping Education for Sustainable Development"</span></li>
+
+                    </ul>
+                    <div class="widget-49-meeting-action">
+                        <a href="./?4th-International-Conference-on-Re-shaping-Education-for-Sustainable" class="btn btn-sm btn-flash-border-primary">More Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+	
+
+   <div class="col-lg-4">
+        <div class="card card-margin">
+            <div class="card-header no-border">
+			<!-- Day WED or FRI -->
+                <h5 class="card-title"><p>THU</p></h5>
+            </div>
+            <div class="card-body pt-0">
+                <div class="widget-49">
+                    <div class="widget-49-title-wrapper">
+                        <div class="widget-49-date-primary">
+						<!-- Dates  -->
+                           
+
+                                <span class="widget-49-date-day">22</span> <span class="widget-49-date-month">MAY</span>
+						
+						
+						</div>
+                        <div class="widget-49-meeting-info">
+						            <!-- Location  and Hours -->
+						
+                                       <span class="widget-49-pro-title"> Kigali, Rwanda</span> <span class="widget-49-meeting-time">8:00 AM to 3:00  PM</span>
+                         
+							
+                        </div>
+                    </div>
+                    <ul class="widget-49-meeting-points">
+					                <!-- Event title -->
+                        <li class="widget-49-meeting-item"><span>Australia-Africa Universities Network (AAUN) Africa</span></li>
+
+                    </ul>
+                    <div class="widget-49-meeting-action">
+                        <a href="./?Australia-Africa-Universities-Network-AAUN-Africa" class="btn btn-sm btn-flash-border-primary">More Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+	
+	
+			        <div class="col-sm-12 news_all">
+					<p>
+					<a id="all_News" href="spip.php?rubrique38">See All Featured Events &gt;</a>
+					</p>
+					</div>
+	
+</div>
+</div>
+
+
+
+
+
+
+		
+		<!-- Events section  End -->
+		
+		
+		
+		<!-- Start portfolio -->
+		
+		<!--/ End portfolio -->
+		
+		<!-- Start service -->
+		
+		<!--/ End service -->
+		
+		<!-- Pricing Table -->
+		
+		<!--/ End Pricing Table -->
+		
+				<h2 id="partners_h2">
+	<i class="fa fa-handshake-o" style="font-size:34px"></i> Projects / Programs
+</h2>
+		
+	
+		
+		<!-- Start clients -->
+		<div class="clients overlay">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-12 col-md-12 col-12">
+						
+<div class="row">
+<div class="col-md-3 col-6"><a href="https://mcfsp.ur.ac.rw/"><img src="img/mastercard.png" alt="Mastercard Foundation Scholars Program at University of Rwanda"></a></div>
+<div class="col-md-3 col-6"><a href="https://ursweden.ur.ac.rw/"><img src="img/sida.png" alt="#"></a></div>
+<div class="col-md-3 col-6"><a href="#"><img src="img/banklogo.png" alt="#"></a></div>
+<div class="col-md-3 col-6"><a href="#"><img src="img/erasmus1.png" alt="#"></a></div>
+
+</div>
+						
+						
+					</div>
+				</div>
+			</div>
+		</div>
+		<!--/Ens clients -->
+
+		<!--/Ens clients -->
+		
+		<!-- Start Appointment -->
+		
+		<!-- End Appointment -->
+		
+		
+		
+		
+
+		
+		
+<!-- Connect_UR Start -->
+			      <section id="connect" class="uc_connect gray-bg_light pt10 pb50" style="background:url(images/back.jpg);margin-top: -35px;">
+    
+            <div class="Connect_UR">
+                <div class="container">
+
+                    
+					
+					<div class="row">
+                       
+
+					   <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+                            
+							<div class="Connect_UR-item">
+							<h2>Featured Researcher</h2>
+                                <div class="Connect_UR-img">
+                                   
+									<a href="./?Prof-Damien-Hanyurwimfura"><img  
+    alt="" src="IMG/logo/prof_damien.jpg" alt="Prof Damien Hanyurwimfura" class="width:557px; height:373px; object-fit:cover;">
+	</a>
+                                </div>
+                                <div class="Connect_UR-title">
+                                    <h3>AI/IoT &amp; Data Mining</h3>
+                                    <a class="btn" href="./?Prof-Damien-Hanyurwimfura">+</a>
+                                </div>
+                                <div class="Connect_UR-meta">
+                                    <p><a href="./?Prof-Damien-Hanyurwimfura">Prof Damien Hanyurwimfura </a></p>
+    
+                                </div>
+                              <div class="Connect_UR-text">
+                                    <p>
+                                      How UR is shaping Rwanda’s tech future through IoT and research excellence
+									</p>
+                                </div>
+                            </div>
+							
+							
+                        </div>
+                        
+						
+						<div class="col-lg-4 col-md-6 wow fadeInUp">
+                             
+							
+							<div class="Connect_UR-item">
+							<h2>Women at UR</h2>
+                                <div class="Connect_UR-img">
+								
+								
+								 <a href="./?Dr-Jennifer-Batamuliza"><img  
+    alt="" src="IMG/logo/jen2.jpg" alt="Dr. Jennifer Batamuliza" class="width:557px; height:373px; object-fit:cover;">
+	                                  </a>
+                                   
+									
+                                </div>
+                                <div class="Connect_UR-title">
+                                    <h3>Emerging Technologies</h3>
+                                    <a class="btn" href="./?Dr-Jennifer-Batamuliza">+</a>
+                                </div>
+                                <div class="Connect_UR-meta">
+          
+                                    <p><a href="./?Dr-Jennifer-Batamuliza">Dr. Jennifer Batamuliza</a></p>
+                                </div>
+                                <div class="Connect_UR-text">
+                                    <p>
+                                      Inspiring change&nbsp;: Inside Dr. Batamuliza’s journey in empowering women in STEM
+									</p>
+                                </div>
+                            </div>
+							
+							
+							
+                        </div>
+						
+						
+                       
+
+					   <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+                            <div class="Connect_UR-item">
+							<h2>Our videos</h2>
+                                <div class="Connect_UR-img">
+								<a href="https://www.youtube.com/watch?v=cMO7rTJrSVs">
+                                    <img src="images/educate.png" alt="UR">
+									</a>
+                                </div>
+                                <div class="Connect_UR-title">
+                                    <h3>Visit our Youtube Channel</h3>
+                                    <a class="btn" href="https://www.youtube.com/watch?v=cMO7rTJrSVs">+</a>
+                                </div>
+                                <div class="Connect_UR-meta">
+                                    <p><a href="https://www.youtube.com/watch?v=cMO7rTJrSVs">University of Rwanda </a></p>
+  
+                                </div>
+                                <div class="Connect_UR-text">
+                                    <p>
+                                      Educate, learn and research in Rwanda with UR at the forefront
+									</p>
+                                </div>
+                            </div>
+                        </div>
+						
+						
+						
+                    </div>
+                </div>
+            </div>
+			
+			</section>
+            <!-- Connect_UR End -->
+	
+		
+		<!-- Footer Area -->
+
+
+
+    <!--Start of footer-->
+    <footer id="footer" class="footer ">
+			<!-- Footer Top -->
+			<div class="footer-top">
+				<div class="container">
+					<div class="row">
+						
+						
+						<div class="col-lg-3 col-md-6 col-12">
+								<div class="single-footer f-link">
+								<h2>ABOUT UR</h2>
+								<div class="row">
+									
+									<div class="col-lg-12 col-md-12 col-12">
+										<ul>
+											<li><a href="spip.php?page=Our-history"><i class="fa fa-caret-right" aria-hidden="true"></i>Our story</a></li>
+											<li><a href="spip.php?page=vision-mission"><i class="fa fa-caret-right" aria-hidden="true"></i>Vision & Mission</a></li>
+											<li><a href="spip.php?page=governance"><i class="fa fa-caret-right" aria-hidden="true"></i>Governance structure</a></li>
+											<li><a href="spip.php?page=Current-leadership"><i class="fa fa-caret-right" aria-hidden="true"></i>Current leadership</a></li>
+											<li><a href="spip.php?page=Offices"><i class="fa fa-caret-right" aria-hidden="true"></i>Offices</a></li>
+                                             <li><a href="spip.php?page=Dashboard"><i class="fa fa-caret-right" aria-hidden="true"></i>iURDAS  Executive Dashboard</a></li>											
+											<li><a href="spip.php?page=key-documents"><i class="fa fa-caret-right" aria-hidden="true"></i>Policies & Guidelines</a></li>
+											<li><a href="spip.php?article2"><i class="fa fa-caret-right" aria-hidden="true"></i>Organizational Structure</a></li>											
+											<li><a href="spip.php?page=our-network"><i class="fa fa-caret-right" aria-hidden="true"></i>Our Network</a></li>
+											<li><a href="spip.php?page=surveys"><i class="fa fa-caret-right" aria-hidden="true"></i>Surveys</a></li>
+							
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+						
+						
+						
+						<div class="col-lg-3 col-md-6 col-12">
+								<div class="single-footer f-link">
+								<h2>ADMISSIONS</h2>
+								<div class="row">
+									
+									<div class="col-lg-12 col-md-12 col-12">
+										<ul>
+											<li><a href="spip.php?page=admissions"><i class="fa fa-caret-right" aria-hidden="true"></i>Undergraduate</a></li>
+											<li><a href="https://efiling.ur.ac.rw/"><i class="fa fa-caret-right" aria-hidden="true"></i>Postgraduate</a></li>
+											<li><a href="https://efiling.ur.ac.rw/"><i class="fa fa-caret-right" aria-hidden="true"></i>Short Courses</a></li>
+											<li><a href="https://efiling.ur.ac.rw/"><i class="fa fa-caret-right" aria-hidden="true"></i>Professional Training</a></li>
+											
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+						
+						
+						
+						<div class="col-lg-3 col-md-6 col-12">
+								<div class="single-footer f-link">
+								<h2>ACADEMICS</h2>
+								<div class="row">
+									
+									<div class="col-lg-12 col-md-12 col-12">
+										<ul>
+											<li><a href="https://programs.ur.ac.rw/"><i class="fa fa-caret-right" aria-hidden="true"></i>Schools</a></li>
+											<li><a href="https://programs.ur.ac.rw/" target="_blank"><i class="fa fa-caret-right" aria-hidden="true"></i>Academic programs </a></li>
+											<li><a href="spip.php?page=university-fees-structure"><i class="fa fa-caret-right" aria-hidden="true"></i>Fee Structure</a></li>
+											<li><a href="spip.php?page=university-bank-accounts"><i class="fa fa-caret-right" aria-hidden="true"></i>UR Bank accounts</a></li>
+											<li><a href="spip.php?page=Academic-calendar"><i class="fa fa-caret-right" aria-hidden="true"></i>Academic Calendar</a></li>
+                                            <li><a href="spip.php?page=key-documents"><i class="fa fa-caret-right" aria-hidden="true"></i>Academic Regulations & Policies</a></li>
+                                            											
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+						
+						
+						
+						
+						<div class="col-lg-3 col-md-6 col-12">
+								<div class="single-footer f-link">
+								<h2>GET IN TOUCH</h2>
+								<div class="row">
+									
+									<div class="col-lg-12 col-md-12 col-12">
+										<ul>
+										<li><a href="#"><i class="" aria-hidden="true"></i> Head Office – UR Headquarters</a></li>
+											<li><a href="#"><i class="fa fa-caret-right" aria-hidden="true"></i> KN 75 Street, Nyarugenge, Kigali</a></li>
+											<li><a href="#"><i class="fa fa-caret-right" aria-hidden="true"></i>P.O. Box 4285 Kigali – Rwanda</a></li>
+										
+											<li><a href="#"><i class="fa fa-caret-right" aria-hidden="true"></i>Email: info@ur.ac.rw</a></li>
+											<li><a href="#"><i class="fa fa-caret-right" aria-hidden="true"></i>Website: www.ur.ac.rw</a></li>
+											<li><a href="#"><i class="fa fa-caret-right" aria-hidden="true"></i>Connect with UR:</a></li>
+										
+										 <a href="spip.php?page=ur-newsletter" style="color: #fff;">Our Newsletter</a>
+										 <br>
+									
+										<!-- Facebook -->
+<a href="https://www.facebook.com/UniversityofRwanda/"><i class="fa fa-facebook-f fa-2x" style="color: #fff;"></i></a>								
+	&nbsp&nbsp									
+
+
+<!-- Twitter -->
+<a href="https://twitter.com/Uni_Rwanda"><img src="images/logo-x.png" width="30"  height="30" alt="X"></a>
+
+&nbsp
+
+<!-- Linkedin -->
+<a href="https://www.linkedin.com/school/2486636/admin/page-posts/published/"><i class="fa fa-linkedin fa-2x" style="color: #fff;"></i></a>
+&nbsp&nbsp
+<!-- Youtube -->
+<a href="https://www.youtube.com/channel/UCFu23eC8FXDiV3_ZiSAixyw"><i class="fa fa-youtube fa-2x" style="color: #fff;"></i></a>
+
+
+<!-- Tiktok -->
+
+
+&nbsp&nbsp
+
+<!-- Instagram -->
+<a href="https://www.instagram.com/uni_rwanda13?igsh=aHhoaTJrdHNneHQ5"><i class="fa fa-instagram fa-2x" style="color: #fff;"></i></a>
+
+&nbsp&nbsp
+
+<!-- Flickr -->
+<a href="https://www.flickr.com/photos/201785311@N08/albums/"><i class="fa fa-flickr fa-2x" style="color: #fff;"></i></a>
+
+
+
+<!-- Flickr -->
+<a href="https://www.tiktok.com/@uni_rwanda"><img src="images/tiktok.PNG" width="30"  height="30" alt="tiktok"></a>
+
+&nbsp&nbsp
+
+
+<!-- Linkedin -->
+
+
+
+
+</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+						
+						
+						
+					</div>
+				</div>
+			</div>
+			<!--/ End Footer Top -->
+			<!-- Copyright -->
+			<div class="copyright">
+				<div class="container">
+					<div class="row">
+						<div class="col-lg-12 col-md-12 col-12">
+							<div class="copyright-content">
+								<p>© University of Rwanda. All Right Reserved  </p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!--/ End Copyright -->
+		</footer>
+		<!--/ End Footer Area -->
+		
+		<!-- jquery Min JS -->
+        <script src="js/jquery.min.js"></script>
+		<!-- jquery Migrate JS -->
+		<script src="js/jquery-migrate-3.0.0.js"></script>
+		<!-- jquery Ui JS -->
+		<script src="js/jquery-ui.min.js"></script>
+		<!-- Easing JS -->
+        <script src="js/easing.js"></script>
+		<!-- Color JS -->
+		<script src="js/colors.js"></script>
+		<!-- Popper JS -->
+		<script src="js/popper.min.js"></script>
+		<!-- Bootstrap Datepicker JS -->
+		<script src="js/bootstrap-datepicker.js"></script>
+		<!-- Jquery Nav JS -->
+        <script src="js/jquery.nav.js"></script>
+		<!-- Slicknav JS -->
+		<script src="js/slicknav.min.js"></script>
+		<!-- ScrollUp JS -->
+        <script src="js/jquery.scrollUp.min.js"></script>
+		<!-- Niceselect JS -->
+		<script src="js/niceselect.js"></script>
+		<!-- Tilt Jquery JS -->
+		<script src="js/tilt.jquery.min.js"></script>
+		<!-- Owl Carousel JS -->
+        <script src="js/owl-carousel.js"></script>
+		<!-- counterup JS -->
+		<script src="js/jquery.counterup.min.js"></script>
+		<!-- Steller JS -->
+		<script src="js/steller.js"></script>
+		<!-- Wow JS -->
+		<script src="js/wow.min.js"></script>
+		<!-- Magnific Popup JS -->
+		<script src="js/jquery.magnific-popup.min.js"></script>
+		<!-- Counter Up CDN JS -->
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/2.0.3/waypoints.min.js"></script>
+		<!-- Bootstrap JS -->
+		<script src="js/bootstrap.min.js"></script>
+		<!-- Main JS -->
+		<script src="js/main.js"></script>  <!--End of footer-->
+  
+  
+  
+<script>
+    (function() {
+        // Display current date for freshness
+        const dateSpan = document.getElementById('liveDate');
+        if (dateSpan) {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            dateSpan.textContent = now.toLocaleDateString(undefined, options);
+        }
+
+        // Data integrity helper: enforce exactly the six required values (robust)
+        const requiredStats = [
+            { labelContains: "Student population", value: "33,314" },
+            { labelContains: "Colleges", value: "7" },
+            { labelContains: "Undergraduate Programmes", value: "202" },
+            { labelContains: "Postgraduate Programmes", value: "242" },
+            { labelContains: "Masters Students", value: "3,490" },
+            { labelContains: "PhD Students", value: "745" }
+        ];
+
+        const allCards = document.querySelectorAll('.stat-card');
+        requiredStats.forEach(stat => {
+            let targetCard = null;
+            for (let card of allCards) {
+                const labelEl = card.querySelector('.stat-label');
+                if (labelEl && labelEl.innerText.toLowerCase().includes(stat.labelContains.toLowerCase())) {
+                    targetCard = card;
+                    break;
+                }
+            }
+            if (targetCard) {
+                const numberEl = targetCard.querySelector('.stat-number');
+                if (numberEl && numberEl.innerText !== stat.value) {
+                    numberEl.innerText = stat.value;
+                }
+                // Additional formatting: ensure '3300' appears as '3,300' for Masters
+                if (stat.labelContains === "Masters Students" && numberEl && numberEl.innerText === "3300") {
+                    numberEl.innerText = "3,300";
+                }
+                if (stat.labelContains === "PhD Students" && numberEl && numberEl.innerText !== "722") {
+                    numberEl.innerText = "722";
+                }
+            }
+        });
+
+        // Extra safeguard for masters/phd specific cards
+        const mastersCard = Array.from(allCards).find(card => 
+            card.querySelector('.stat-label')?.innerText === "Masters Students"
+        );
+        if (mastersCard) {
+            const mastersNum = mastersCard.querySelector('.stat-number');
+            if (mastersNum && mastersNum.innerText !== "3,300") mastersNum.innerText = "3,300";
+        }
+        const phdCard = Array.from(allCards).find(card => 
+            card.querySelector('.stat-label')?.innerText === "PhD Students"
+        );
+        if (phdCard) {
+            const phdNum = phdCard.querySelector('.stat-number');
+            if (phdNum && phdNum.innerText !== "722") phdNum.innerText = "722";
+        }
+        
+        // Force all numeric texts to preserve color white (just in case)
+        const allNumbers = document.querySelectorAll('.stat-number');
+        allNumbers.forEach(num => {
+            num.style.color = 'white';
+        });
+        
+        // console log for verification
+        console.log("✅ Quick Stats (6 items) | Background #00628b | All text white");
+        console.log("Student pop:33,344 | Colleges:7 | Undergrad:202 | Postgrad:242 | Masters:3,300 | PhD:722");
+    })();
+</script>
+  
+
+    </body>
+</html>

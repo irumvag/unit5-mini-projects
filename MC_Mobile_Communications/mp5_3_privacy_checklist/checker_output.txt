@@ -1,0 +1,73 @@
+App: FitPulse - hypothetical ad-supported fitness tracker (Android/iOS, users in EU, California, Brazil, India)
+
+ID  Practice                                GDPR   CCPA/CPRA        LGPD    DPDP Act
+------------------------------------------------------------------------------------
+P1  precise_location                         GAP         GAP         GAP         GAP
+P2  health_heart_rate                  COMPLIANT   COMPLIANT         GAP         GAP
+P3  biometric_face_unlock_template           GAP         GAP         GAP         GAP
+P4  contacts                           COMPLIANT   COMPLIANT         GAP         GAP
+P5  usage_analytics                          GAP         GAP         GAP         GAP
+P6  advertising_id                           GAP         GAP         GAP         GAP
+P7  email_account                      COMPLIANT   COMPLIANT         GAP         GAP
+
+=== GDPR: 11 gap(s)
+  P1: G1 no affirmative lawful basis ('bundled_terms' is not opt-in consent)
+  P1: G2 sensitive data (location/health/biometric) without explicit opt-in
+  P1: G3 retention 1095 d exceeds 730 d policy
+  P1: G4 third-party sharing ['AdNetworkX'] without consent
+  P3: G1 no affirmative lawful basis ('bundled_terms' is not opt-in consent)
+  P3: G2 sensitive data (location/health/biometric) without explicit opt-in
+  P3: G3 no defined retention period (storage limitation)
+  P5: G1 no affirmative lawful basis ('opt_out_setting' is not opt-in consent)
+  P5: G4 third-party sharing ['AnalyticsCo'] without consent
+  P6: G1 no affirmative lawful basis ('opt_out_setting' is not opt-in consent)
+  P6: G4 third-party sharing ['AdNetworkX'] without consent
+
+=== CCPA/CPRA: 6 gap(s)
+  P1: C1 sale/sharing without a 'Do Not Sell or Share My Personal Information' opt-out
+  P1: C2 Sensitive Personal Information without 'Limit the Use' option
+  P3: C2 Sensitive Personal Information without 'Limit the Use' option
+  P3: C4 retention period not disclosed (CPRA)
+  P5: C1 sale/sharing without a 'Do Not Sell or Share My Personal Information' opt-out
+  P6: C1 sale/sharing without a 'Do Not Sell or Share My Personal Information' opt-out
+
+=== LGPD: 14 gap(s)
+  P1: L1 no valid legal basis (bundled terms are not specific consent)
+  P1: L2 sensitive personal data without specific, highlighted consent
+  P1: L3 no encarregado (DPO) contact published
+  P1: L4 retention 1095 d exceeds 730 d policy
+  P2: L3 no encarregado (DPO) contact published
+  P3: L1 no valid legal basis (bundled terms are not specific consent)
+  P3: L2 sensitive personal data without specific, highlighted consent
+  P3: L3 no encarregado (DPO) contact published
+  P3: L4 no defined retention period (storage limitation)
+  P4: L3 no encarregado (DPO) contact published
+  P5: L3 no encarregado (DPO) contact published
+  P6: L1 legitimate interest cannot justify sale of data
+  P6: L3 no encarregado (DPO) contact published
+  P7: L3 no encarregado (DPO) contact published
+
+=== DPDP Act: 20 gap(s)
+  P1: D1 Data Fiduciary lacks clear affirmative consent of the Data Principal
+  P1: D2 notice to Data Principal not in clear, plain language
+  P1: D3 retention 1095 d exceeds 730 d policy (erase once purpose served)
+  P1: D4 no grievance-redressal contact for Data Principals
+  P2: D2 notice to Data Principal not in clear, plain language
+  P2: D4 no grievance-redressal contact for Data Principals
+  P3: D1 Data Fiduciary lacks clear affirmative consent of the Data Principal
+  P3: D2 notice to Data Principal not in clear, plain language
+  P3: D3 no defined retention period (storage limitation) (erase once purpose served)
+  P3: D4 no grievance-redressal contact for Data Principals
+  P4: D2 notice to Data Principal not in clear, plain language
+  P4: D4 no grievance-redressal contact for Data Principals
+  P5: D1 Data Fiduciary lacks clear affirmative consent of the Data Principal
+  P5: D2 notice to Data Principal not in clear, plain language
+  P5: D4 no grievance-redressal contact for Data Principals
+  P6: D1 Data Fiduciary lacks clear affirmative consent of the Data Principal
+  P6: D2 notice to Data Principal not in clear, plain language
+  P6: D4 no grievance-redressal contact for Data Principals
+  P7: D2 notice to Data Principal not in clear, plain language
+  P7: D4 no grievance-redressal contact for Data Principals
+
+Wrote compliance_matrix.csv, gap_report.txt
+Wrote compliance_chart.png

@@ -1,0 +1,32 @@
+======================================================================
+MP 5.1 PART B - Signaling-plane IDS (seed=7)
+======================================================================
+Events: 620   injected anomalies: 6   flags raised: 6
+
+  [schema   ] INJ3               IMSI902 t=1025  missing field(s) ['country']
+  [schema   ] INJ4               IMSI903 t=1027  invalid event_type 'sms_flood'
+  [travel   ] INJ1               IMSI900 t=1040  RW->US in 20 min (< 480)
+  [travel   ] INJ2               IMSI901 t=1370  KE->FR in 300 min (< 480)
+  [rate     ] INJ5               IMSI904 t=1120  >5 auth_request in 10 min
+  [monotonic] INJ6               IMSI905 t=1170  t=1170 < previous 1220
+
+Summary vs ground truth: TP=6  FP=0  FN=0
+  INJ1 (travel) -> DETECTED
+  INJ2 (travel) -> DETECTED
+  INJ3 (schema) -> DETECTED
+  INJ4 (schema) -> DETECTED
+  INJ5 (rate) -> DETECTED
+  INJ6 (monotonic) -> DETECTED
+
+[Lab 5] Travel-threshold tuning on a 5,000-event log
+  factor travel flags  TP  FP  FN
+    0.25            1   1   0   1
+     0.5            1   1   0   1
+    0.75            2   2   0   0
+     1.0            2   2   0   0
+    1.25            2   2   0   0
+     1.5            2   2   0   0
+     2.0           13   2  11   0
+     3.0           21   2  19   0
+  Low factor -> misses subtle trips (FN); high factor -> flags legitimate travellers (FP).
+  plot saved: ids_threshold_tuning.png

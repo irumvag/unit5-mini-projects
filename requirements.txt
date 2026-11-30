@@ -1,0 +1,5 @@
+# The six simulations need only the Python 3.8+ standard library.
+# These packages are needed for charts, diagrams and the PowerPoint decks.
+matplotlib>=3.8
+python-pptx>=1.0
+Pillow>=10.0
