@@ -128,7 +128,7 @@ class Deck:
         self._text(s, x0, Inches(0.1), Inches(10.2), Inches(1.0), title, 34, WHITE, True, anchor=MSO_ANCHOR.MIDDLE)
         if section:
             pill = self._rect(s, Inches(11.55), Inches(0.38), Inches(1.3), Inches(0.46), UR_DARK, MSO_SHAPE.ROUNDED_RECTANGLE)
-            tf = pill.text_frame; tf.text = f"MP {section}"
+            tf = pill.text_frame; tf.text = f"{getattr(self, 'tag', 'MP')} {section}"
             r = tf.paragraphs[0].runs[0]
             r.font.name, r.font.size, r.font.bold, r.font.color.rgb = FONT, Pt(14), True, WHITE
             tf.paragraphs[0].alignment = PP_ALIGN.CENTER
@@ -154,7 +154,7 @@ class Deck:
         self._rect(s, Inches(7.6), 0, Inches(0.08), H, ACCENT)
         if os.path.exists(LOGO):
             self._pic(s, LOGO, Inches(0.7), Inches(0.5), Inches(3.2), Inches(1.4), center=False)
-        self._text(s, Inches(0.7), Inches(2.3), Inches(6.6), Inches(1.9), title, 40, WHITE, True)
+        self._text(s, Inches(0.7), Inches(2.0), Inches(6.6), Inches(2.1), title, 40 if len(title) <= 30 else 32, WHITE, True, anchor=MSO_ANCHOR.BOTTOM)
         self._text(s, Inches(0.7), Inches(4.2), Inches(6.6), Inches(0.9), subtitle, 20, UR_TINT)
         self._rect(s, Inches(0.7), Inches(5.25), Inches(1.6), Inches(0.06), ACCENT)
         self._text(s, Inches(0.7), Inches(5.45), Inches(6.6), Inches(1.0), hook, 20, WHITE)
@@ -166,8 +166,8 @@ class Deck:
         self._rect(s, Inches(4.6), 0, Inches(0.08), H, ACCENT)
         circ = self._rect(s, Inches(5.4), Inches(1.4), Inches(1.6), Inches(1.6), WHITE, MSO_SHAPE.OVAL)
         s.shapes.add_picture(ICON(icon), Inches(5.75), Inches(1.75), Inches(0.9), Inches(0.9))
-        self._text(s, Inches(7.3), Inches(1.5), Inches(5.6), Inches(1.4), f"Mini Project {number}", 26, ACCENT, True, anchor=MSO_ANCHOR.MIDDLE)
-        self._text(s, Inches(5.4), Inches(3.3), Inches(7.5), Inches(1.6), title, 38, WHITE, True)
+        self._text(s, Inches(7.3), Inches(1.5), Inches(5.6), Inches(1.4), f"{getattr(self, 'sec_label', 'Mini Project')} {number}", 26, ACCENT, True, anchor=MSO_ANCHOR.MIDDLE)
+        self._text(s, Inches(5.4), Inches(3.2), Inches(7.5), Inches(1.7), title, 38 if len(title) <= 32 else 30, WHITE, True, anchor=MSO_ANCHOR.BOTTOM)
         self._text(s, Inches(5.4), Inches(5.0), Inches(7.5), Inches(1.2), question, 22, UR_TINT)
         self._credit(s, 0, Inches(4.6), PHOTO_CREDITS[photo])
 
@@ -464,5 +464,11 @@ def rts():
 
 
 if __name__ == "__main__":
-    mc()
-    rts()
+    # The long 24-slide decks above (mc/rts) were replaced by short demo decks (project_decks.py)
+    # and full teaching decks (teach_decks.py). Running this file builds both.
+    import project_decks
+    import teach_decks
+    project_decks.mc_project()
+    project_decks.rts_project()
+    teach_decks.mc_notes()
+    teach_decks.rts_notes()
