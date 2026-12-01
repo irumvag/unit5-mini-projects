@@ -230,7 +230,98 @@ def nmr_cost():
     plt.close(fig)
 
 
+# ------------------------------------------------------------------ GSM / UMTS authentication (as on the team whiteboard)
+from matplotlib.patches import Polygon
+
+
+def _lane(ax, x, y, w, h, title):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.12", fc="white", ec="#9AA5B1", lw=1.4))
+    ax.text(x + 0.15, y + h - 0.32, title, fontsize=13, weight="bold", color=UR_DARK, va="center")
+
+
+def _diamond(ax, cx, cy, w, h, text, fc="#F7E3B5"):
+    ax.add_patch(Polygon([(cx, cy + h / 2), (cx + w / 2, cy), (cx, cy - h / 2), (cx - w / 2, cy)], closed=True, fc=fc, ec="#B9770E", lw=1.5))
+    ax.text(cx, cy, text, ha="center", va="center", fontsize=11.5, weight="bold", color=UR_DARK)
+
+
+def gsm_auth():
+    fig, ax = canvas(13, 8.4)
+    _lane(ax, 0.2, 0.75, 4.6, 7.4, "Mobile station (SIM)")
+    _lane(ax, 8.2, 0.75, 4.6, 7.4, "Network (AuC → MSC/VLR → BTS)")
+    # SIM side
+    box(ax, 0.45, 6.45, 4.1, 0.8, "Ki (stored on SIM) + RAND (received)", fc=UR_TINT, tc=UR_DARK, fs=11.5)
+    box(ax, 0.45, 4.95, 1.9, 0.95, "A8\nkey generation", fs=12)
+    box(ax, 2.65, 4.95, 1.9, 0.95, "A3\nauthentication", fs=12)
+    box(ax, 0.45, 3.55, 1.9, 0.85, "Kc\nsession key", fc="#1E7B4F", fs=12)
+    box(ax, 2.65, 3.55, 1.9, 0.85, "SRES\nresponse", fc="#1E7B4F", fs=12)
+    box(ax, 0.45, 1.55, 1.9, 1.05, "A5\nencrypt / decrypt\n(Kc + frame no.)", fs=11)
+    # network side
+    box(ax, 8.45, 6.45, 4.1, 0.8, "Ki (stored in AuC) + RAND (generated)", fc=UR_TINT, tc=UR_DARK, fs=11.5)
+    box(ax, 8.45, 4.95, 1.9, 0.95, "A3\nauthentication", fs=12)
+    box(ax, 10.65, 4.95, 1.9, 0.95, "A8\nkey generation", fs=12)
+    box(ax, 8.45, 3.55, 1.9, 0.85, "SRES\nexpected", fc="#1E7B4F", fs=12)
+    box(ax, 10.65, 3.55, 1.9, 0.85, "Kc\nsession key", fc="#1E7B4F", fs=12)
+    box(ax, 10.65, 1.55, 1.9, 1.05, "A5 at the BTS\nencrypt / decrypt", fs=11)
+    # arrows inside lanes
+    for x in (1.4, 3.6, 9.4, 11.6):
+        arrow(ax, x, 6.43, x, 5.93)
+        arrow(ax, x, 4.93, x, 4.42)
+    arrow(ax, 1.4, 3.53, 1.4, 2.62)
+    arrow(ax, 11.6, 3.53, 11.6, 2.62)
+    # RAND over the air
+    arrow(ax, 8.43, 6.85, 4.57, 6.85, "RAND challenge (128-bit)", UR_BLUE, fs=12)
+    # compare
+    _diamond(ax, 6.5, 3.97, 2.3, 1.25, "SRES\nmatch?")
+    arrow(ax, 4.57, 3.97, 5.33, 3.97)
+    ax.text(4.95, 4.62, "SRES\nsent", ha="center", fontsize=10.5, color=UR_DARK)
+    arrow(ax, 8.43, 3.97, 7.67, 3.97)
+    ax.text(8.05, 4.62, "SRES\nexpected", ha="center", fontsize=10.5, color=UR_DARK)
+    arrow(ax, 6.5, 3.33, 6.5, 2.85)
+    ax.add_patch(FancyBboxPatch((4.88, 1.95), 3.24, 0.88, boxstyle="round,pad=0.02,rounding_size=0.08", fc="#F7E3B5", ec="none"))
+    ax.text(5.08, 2.6, "Match: authenticated → cipher with Kc", fontsize=10, color=UR_DARK, va="center", weight="bold")
+    ax.text(5.08, 2.2, "No match: access rejected", fontsize=10, color=RED, va="center", weight="bold")
+    ax.add_patch(FancyArrowPatch((2.37, 1.2), (10.63, 1.2), arrowstyle="<|-|>", mutation_scale=16, color=UR_BLUE, lw=2))
+    ax.text(6.5, 1.32, "encrypted voice and data over the air (A5)", ha="center", fontsize=11.5, color=UR_BLUE, weight="bold")
+    ax.text(0.3, 0.3, "Ki never leaves the SIM and the AuC  ·  Kc is never sent over the air  ·  AuC gives MSC/VLR a triplet: RAND, SRES, Kc",
+            fontsize=11, color=GREY)
+    save(fig, "mc_gsm_a3a8a5.png")
+
+
+def umts_aka():
+    fig, ax = canvas(13, 8.4)
+    _lane(ax, 0.2, 0.75, 4.6, 7.4, "User equipment (USIM)")
+    _lane(ax, 8.2, 0.75, 4.6, 7.4, "Network (HLR/AuC → VLR/SGSN)")
+    NEW = ACCENT
+    # USIM side
+    box(ax, 0.45, 6.45, 4.1, 0.8, "K (on USIM) + RAND + AUTN (received)", fc=UR_TINT, tc=UR_DARK, fs=11.5)
+    box(ax, 0.45, 5.05, 4.1, 0.85, "f5 recovers SQN · f1 computes XMAC", fc=NEW, fs=12)
+    _diamond(ax, 2.5, 3.72, 3.0, 1.3, "XMAC = MAC\nand SQN fresh?")
+    box(ax, 0.45, 1.6, 4.1, 0.95, "Network authenticated ✓\nUSIM computes RES, CK, IK", fc="#1E7B4F", fs=11.5)
+    arrow(ax, 2.5, 6.43, 2.5, 5.93)
+    arrow(ax, 2.5, 5.03, 2.5, 4.39)
+    arrow(ax, 2.5, 3.05, 2.5, 2.57)
+    ax.text(0.45, 0.92, "Fails → USIM rejects the network\n(stops fake base stations)", fontsize=10, color=RED, weight="bold")
+    # network side
+    box(ax, 8.45, 6.45, 4.1, 0.8, "K (in AuC) + RAND + SQN", fc=UR_TINT, tc=UR_DARK, fs=11.5)
+    box(ax, 8.45, 5.05, 4.1, 0.85, "f1 – f5 functions", fs=12)
+    box(ax, 8.45, 3.25, 4.1, 1.15, "XRES, CK, IK\nAUTN = SQN⊕AK ‖ AMF ‖ MAC", fc="#1E7B4F", fs=11.5)
+    arrow(ax, 10.5, 6.43, 10.5, 5.93)
+    arrow(ax, 10.5, 5.03, 10.5, 4.42)
+    ax.text(8.45, 1.05, "AuC sends a quintet: RAND, XRES, CK, IK, AUTN", fontsize=10, color=GREY)
+    # exchanges
+    arrow(ax, 8.43, 6.85, 4.57, 6.85, "① RAND + AUTN", NEW, fs=12, lw=2.4)
+    _diamond(ax, 6.5, 2.08, 2.2, 1.15, "RES =\nXRES?")
+    arrow(ax, 4.57, 2.08, 5.38, 2.08, "② RES", UR_DARK, fs=11, dy=0.08)
+    arrow(ax, 10.5, 3.23, 7.2, 2.3, "XRES", UR_DARK, fs=10.5, dy=0.05)
+    ax.add_patch(FancyBboxPatch((4.95, 3.55), 3.1, 1.0, boxstyle="round,pad=0.02,rounding_size=0.08", fc="#1E7B4F", ec="none"))
+    ax.text(6.5, 4.05, "User authenticated ✓\nCK encrypts · IK integrity", ha="center", va="center", fontsize=10.5, color="white", weight="bold")
+    arrow(ax, 6.5, 2.66, 6.5, 3.53)
+    ax.add_patch(Rectangle((5.0, 0.3), 0.32, 0.32, fc=NEW))
+    ax.text(5.42, 0.46, "new in 3G: network proves itself (AUTN, SQN, MAC)", va="center", fontsize=11, color=UR_DARK, weight="bold")
+    save(fig, "mc_umts_aka.png")
+
+
 if __name__ == "__main__":
-    for f in [colour_wheel, aka_sequence, ids_pipeline, defence_layers, privacy_flow, tmr_block, watchdog_timeline, checkpoint_timeline, nmr_cost]:
+    for f in [aka_sequence, gsm_auth, umts_aka, ids_pipeline, defence_layers, privacy_flow, tmr_block, watchdog_timeline, checkpoint_timeline, nmr_cost]:
         f()
     print(sorted(os.listdir(OUT)))

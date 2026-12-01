@@ -360,3 +360,32 @@ class AnimDeck(Deck):
             self.appear(s, num, tb)
             y += rowh
         return s
+
+
+def _glossary(self, title, pairs, section=None, icon="file-certificate", note=None):
+    """Two-column glossary (Short form | Meaning, twice): ~20 terms per slide, compact rows."""
+    s = self._slide()
+    self._header(s, title, section, icon)
+    half = -(-len(pairs) // 2)
+    left, right = pairs[:half], pairs[half:]
+    rowh = Inches(0.43)
+    t = s.shapes.add_table(half + 1, 4, Inches(0.5), Inches(1.5), Inches(12.3), rowh * (half + 1)).table
+    for i, cw in enumerate([1.7, 4.45, 1.7, 4.45]):
+        t.columns[i].width = Inches(cw)
+    for r in range(half + 1):
+        t.rows[r].height = rowh
+    for j, hd in enumerate(["Short form", "Meaning", "Short form", "Meaning"]):
+        self._cell(t.cell(0, j), hd, 14, True, WHITE, UR_BLUE)
+    for i in range(half):
+        a = left[i]
+        b = right[i] if i < len(right) else ("", "")
+        fill = UR_LIGHT if i % 2 else WHITE
+        for j, (txt, bold) in enumerate([(a[0], True), (a[1], False), (b[0], True), (b[1], False)]):
+            self._cell(t.cell(i + 1, j), txt, 13, bold, UR_BLUE if bold else TEXT, fill)
+            c = t.cell(i + 1, j)
+            c.margin_top = c.margin_bottom = Inches(0.02)
+    self._caption(s, Inches(0.5), Inches(6.62), Inches(12.3), note or "Abbreviations used in this unit", "Table")
+    return s
+
+
+AnimDeck.glossary = _glossary

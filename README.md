@@ -38,8 +38,8 @@ cd report_build && npm install docx@9 && node build_report.js
 
 | Path | What it is |
 |---|---|
-| `MC_Mobile_Communications/` | MC projects · `MC_Unit5_Teaching_Notes.pptx` (32-slide lecture deck) · `MC_Unit5_Presentation.pptx` (10-slide project deck with live demos) |
-| `RTS_Real_Time_Systems/` | RTS projects · `RTS_Unit5_Teaching_Notes.pptx` (36-slide lecture deck) · `RTS_Unit5_Presentation.pptx` (10-slide project deck with live demos) |
+| `MC_Mobile_Communications/` | MC projects · `MC_Unit5_Teaching_Notes.pptx` (39-slide lecture deck with abbreviation glossaries) · `MC_Unit5_Presentation.pptx` (10-slide project deck with live demos) |
+| `RTS_Real_Time_Systems/` | RTS projects · `RTS_Unit5_Teaching_Notes.pptx` (38-slide lecture deck with abbreviation glossaries) · `RTS_Unit5_Presentation.pptx` (10-slide project deck with live demos) |
 | `Unit5_Mini_Projects_Report.docx` | Full write-up: plan, method, results, lab answers, all code |
 | `make_visuals.py` | Draws the explanatory diagrams in `assets/diagrams/` |
 | `build_decks.py` | Builds all four decks (calls `project_decks.py` + `teach_decks.py`) |
