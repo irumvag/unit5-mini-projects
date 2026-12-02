@@ -31,7 +31,7 @@ cd report_build && npm install docx@9 && node build_report.js
 
 ## Team
 
-Who presents what: see [TEAM_PLAN.md](TEAM_PLAN.md) (8 members, each with a lesson part, a project part and a live demo).
+Who presents what: see [TEAM_PLAN.md](TEAM_PLAN.md) (8 members; everyone teaches part of both lessons and has a role in both project decks).
 
 ## Presenting
 
