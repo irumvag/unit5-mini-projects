@@ -389,3 +389,172 @@ def _glossary(self, title, pairs, section=None, icon="file-certificate", note=No
 
 
 AnimDeck.glossary = _glossary
+
+
+# ---------------------------------------------------------------- teaching helpers
+def _note(self, text):
+    """Speaker notes (teaching script) for the most recent slide."""
+    self.p.slides[-1].notes_slide.notes_text_frame.text = text
+
+
+def _analogy(self, title, pairs, section=None, icon="users", intro=None, takeaway=None):
+    """Real concept -> everyday analogy, one row per click."""
+    s = self._slide()
+    self._header(s, title, section, icon)
+    top = Inches(1.55)
+    if intro:
+        self._text(s, Inches(0.5), top, Inches(12.3), Inches(0.5), intro, 18, GREY)
+        top += Inches(0.55)
+    hdr_y = top
+    for x, txt in ((Inches(0.5), "In the network"), (Inches(7.0), "In everyday life")):
+        self._text(s, x, hdr_y, Inches(5.8), Inches(0.4), txt, 16, UR_BLUE, True)
+    top += Inches(0.45)
+    bottom = Inches(6.2) if takeaway else Inches(6.85)
+    n = len(pairs)
+    gap = Inches(0.18)
+    h = min(Inches(1.05), int((bottom - top - gap * (n - 1)) / n))
+    for i, (real, life) in enumerate(pairs):
+        y = top + i * (h + gap)
+        a = self._box(s, Inches(0.5), y, Inches(5.8), h, real, None, fill=UR_BLUE, head_size=17)
+        arr = self._arrow(s, Inches(6.35), y + h // 2, Inches(6.95), y + h // 2, ACCENT, 3)
+        b = self._box(s, Inches(7.0), y, Inches(5.8), h, life, None, fill=UR_LIGHT, head_size=17)
+        self.appear(s, a, arr, b)
+    if takeaway:
+        self.appear(s, *self._takeaway(s, takeaway))
+    return s
+
+
+def _quiz(self, question, options, answer, explanation, section=None):
+    """Multiple-choice check: options shown; one click reveals the correct answer + why."""
+    s = self._slide()
+    self._header(s, "Check your understanding", section, "checklist")
+    self._text(s, Inches(0.5), Inches(1.5), Inches(12.3), Inches(0.9), question, 22, UR_DARK, True)
+    w, h = Inches(6.05), Inches(1.05)
+    reveal = []
+    for i, opt in enumerate(options):
+        r, c = divmod(i, 2)
+        x = Inches(0.5) + c * (w + Inches(0.2))
+        y = Inches(2.5) + r * (h + Inches(0.2))
+        label = "ABCD"[i]
+        self._box(s, x, y, w, h, f"{label}.  {opt}", None, fill=UR_LIGHT, head_size=17)
+        if i == answer:
+            reveal.append(self._box(s, x, y, w, h, f"✓  {label}.  {opt}", None, fill=GOOD, head_size=17))
+    ex = self._rect(s, Inches(0.5), Inches(5.15), Inches(12.3), Inches(1.6), UR_LIGHT, MSO_SHAPE.ROUNDED_RECTANGLE)
+    bar = self._rect(s, Inches(0.5), Inches(5.15), Inches(0.12), Inches(1.6), ACCENT)
+    et = self._text(s, Inches(0.8), Inches(5.2), Inches(11.9), Inches(1.5), "Why: " + explanation, 17, UR_DARK, anchor=MSO_ANCHOR.MIDDLE)
+    self.appear(s, *reveal, ex, bar, et)
+    return s
+
+
+def _recap(self, title, points, section=None):
+    """Key takeaways for a section: numbered, one per click, on a light panel."""
+    s = self._slide()
+    self._header(s, title, section, "bolt")
+    y = Inches(1.65)
+    step = min(Inches(1.0), int(Inches(5.1) / len(points)))
+    for i, p in enumerate(points):
+        num = self._rect(s, Inches(0.6), y + Inches(0.08), Inches(0.6), Inches(0.6), ACCENT, MSO_SHAPE.OVAL)
+        tf = num.text_frame; tf.text = str(i + 1)
+        rr = tf.paragraphs[0].runs[0]
+        rr.font.name, rr.font.size, rr.font.bold, rr.font.color.rgb = FONT, Pt(18), True, UR_DARK
+        tf.paragraphs[0].alignment = PP_ALIGN.CENTER
+        tb = self._text(s, Inches(1.45), y, Inches(11.3), step, p, 21, TEXT, anchor=MSO_ANCHOR.MIDDLE)
+        self.appear(s, num, tb)
+        y += step
+    return s
+
+
+def _worked(self, title, given, steps, answer, section=None, icon="chart-line"):
+    """Worked example: 'Given' panel, then each calculation step on a click, then the boxed answer."""
+    s = self._slide()
+    self._header(s, title, section, icon)
+    gp = self._rect(s, Inches(0.5), Inches(1.55), Inches(4.0), Inches(5.3), UR_LIGHT, MSO_SHAPE.ROUNDED_RECTANGLE)
+    self._text(s, Inches(0.75), Inches(1.7), Inches(3.6), Inches(0.5), "Given", 20, UR_BLUE, True)
+    self._text(s, Inches(0.75), Inches(2.25), Inches(3.6), Inches(4.4), ["▪  " + g for g in given], 17, TEXT, spacing=8)
+    y = Inches(1.55)
+    sh = min(Inches(1.0), int((Inches(4.2) - Inches(0.15) * (len(steps) - 1)) / len(steps)))
+    for i, (label, calc) in enumerate(steps):
+        lb = self._text(s, Inches(4.8), y, Inches(2.6), sh, f"Step {i + 1}: {label}", 15, UR_BLUE, True, anchor=MSO_ANCHOR.MIDDLE)
+        cb = self._rect(s, Inches(7.45), y, Inches(5.35), sh, CODE_BG, MSO_SHAPE.ROUNDED_RECTANGLE)
+        ct = self._text(s, Inches(7.6), y, Inches(5.1), sh, calc, 15, hexrgb("E5E7EB"), anchor=MSO_ANCHOR.MIDDLE, font=MONO)
+        self.appear(s, lb, cb, ct)
+        y += sh + Inches(0.15)
+    ab = self._rect(s, Inches(4.8), Inches(5.95), Inches(8.0), Inches(0.9), GOOD, MSO_SHAPE.ROUNDED_RECTANGLE)
+    at = self._text(s, Inches(5.0), Inches(5.95), Inches(7.6), Inches(0.9), "Answer: " + answer, 19, WHITE, True, anchor=MSO_ANCHOR.MIDDLE)
+    self.appear(s, ab, at)
+    return s
+
+
+AnimDeck.note = _note
+AnimDeck.analogy = _analogy
+AnimDeck.quiz = _quiz
+AnimDeck.recap = _recap
+AnimDeck.worked = _worked
+
+
+# ---------------------------------------------------------------- default teaching scripts
+def _set_default(slide, text):
+    tf = slide.notes_slide.notes_text_frame
+    if not tf.text.strip():
+        tf.text = text
+
+
+def _wrap(fn, script):
+    def inner(self, *a, **k):
+        s = fn(self, *a, **k)
+        _set_default(s, script(self, *a, **k))
+        return s
+    return inner
+
+
+AnimDeck.quiz = _wrap(_quiz, lambda self, q, opts, ans, ex, **k:
+    f"Read the question aloud: {q} Give the class 30 seconds and ask for a show of hands for A, B, C and D. "
+    f"Then click to reveal. Correct answer: {'ABCD'[ans]} ({opts[ans]}). Explain: {ex} "
+    f"Ask one student why a wrong option is tempting.")
+AnimDeck.recap = _wrap(_recap, lambda self, title, pts, **k:
+    "Before each click, ask a student to say the next takeaway in their own words. Points: " + " | ".join(pts))
+AnimDeck.analogy = _wrap(_analogy, lambda self, title, pairs, **k:
+    "Reveal one row at a time. Ask the class how the everyday example matches the technical idea, and where the analogy "
+    "breaks down. Rows: " + " | ".join(f"{a} = {b}" for a, b in pairs))
+AnimDeck.worked = _wrap(_worked, lambda self, title, given, steps, ans, **k:
+    "Write the given values on the board. Let students attempt each step before clicking to reveal it. Steps: "
+    + " | ".join(f"{l}: {c}" for l, c in steps) + f". Final answer: {ans}.")
+AnimDeck.glossary = _wrap(_glossary, lambda self, title, pairs, *a, **k:
+    "Reference slide: don't read it all. Point out the terms students will meet next and invite them to return here "
+    "whenever an abbreviation is unclear.")
+
+_orig_section = Deck.section
+def _section(self, number, title, question, photo, icon):
+    _orig_section(self, number, title, question, photo, icon)
+    s = self.p.slides[-1]
+    _set_default(s, f"New section {number}: {title}. Ask the class the question on the slide — '{question}' — "
+                    "and collect two or three answers before moving on. Come back to their answers at the recap.")
+    return s
+AnimDeck.section = _section
+
+
+def _fallback_notes(self):
+    """Any slide still without notes gets talking points built from its own text."""
+    for slide in self.p.slides:
+        tf = slide.notes_slide.notes_text_frame
+        if tf.text.strip():
+            continue
+        texts = []
+        for shp in slide.shapes:
+            if shp.has_text_frame and shp.text_frame.text.strip():
+                t = " ".join(shp.text_frame.text.split())
+                if t not in texts and "University of Rwanda" not in t and not t.isdigit():
+                    texts.append(t)
+            if shp.has_table:
+                for row in list(shp.table.rows)[1:]:
+                    texts.append(" – ".join(c.text for c in row.cells if c.text))
+        title, rest = (texts[0], texts[1:]) if texts else ("this slide", [])
+        tf.text = (f"Teaching points for '{title}'. Explain each item in plain words and give an example: "
+                   + " | ".join(rest[:12]))
+
+
+_orig_save = AnimDeck.save
+def _save(self, path):
+    _fallback_notes(self)
+    _orig_save(self, path)
+AnimDeck.save = _save
