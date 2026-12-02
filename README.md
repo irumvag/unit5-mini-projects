@@ -29,6 +29,10 @@ Rebuild the diagrams, decks and Word report (from the repo root):
 cd report_build && npm install docx@9 && node build_report.js
 ```
 
+## Team
+
+Who presents what: see [TEAM_PLAN.md](TEAM_PLAN.md) (8 members, each with a lesson part, a project part and a live demo).
+
 ## Presenting
 
 - **Teaching decks** (`*_Teaching_Notes.pptx`): lessons, not just slides. Each section follows: section question → content → *Think of it like…* analogy → worked example → *Check your understanding* quiz (vote, then click to reveal the answer and why) → *Key takeaways*. Open **Presenter View** to read the teaching script in the speaker notes.
