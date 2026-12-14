@@ -485,6 +485,43 @@ def _worked(self, title, given, steps, answer, section=None, icon="chart-line"):
     return s
 
 
+def _member_card(self, s: object, x: int, y: int, w: int, h: int, num: int, name: str, reg: str) -> None:
+    """One presenter card: number badge, full name and registration number."""
+    card = self._rect(s, x, y, w, h, UR_LIGHT, MSO_SHAPE.ROUNDED_RECTANGLE)
+    card.adjustments[0] = 0.12
+    self._rect(s, x, y, Inches(0.09), h, UR_BLUE)
+    badge = self._rect(s, x + Inches(0.3), y + (h - Inches(0.6)) // 2, Inches(0.6), Inches(0.6), ACCENT, MSO_SHAPE.OVAL)
+    tf = badge.text_frame
+    tf.text = str(num)
+    tf.paragraphs[0].alignment = PP_ALIGN.CENTER
+    rr = tf.paragraphs[0].runs[0]
+    rr.font.name, rr.font.size, rr.font.bold, rr.font.color.rgb = FONT, Pt(18), True, UR_DARK
+    tb = self._text(s, x + Inches(1.15), y, w - Inches(1.35), h, [name, f"Reg. No. {reg}"], 20, UR_DARK, True,
+                    anchor=MSO_ANCHOR.MIDDLE)
+    reg_run = tb.text_frame.paragraphs[1].runs[0]
+    reg_run.font.size, reg_run.font.bold, reg_run.font.color.rgb = Pt(16), False, UR_BLUE
+
+
+def _presenters(self, title: str, members: list[tuple[str, str]], cols: int = 2) -> object:
+    """'Presented by' slide: members numbered top to bottom, column by column, all shown at once."""
+    s = self._slide()
+    self._header(s, title, None, "users")
+    rows = -(-len(members) // cols)
+    gap_x, gap_y = Inches(0.3), Inches(0.2)
+    area_top, area_bottom = Inches(1.6), Inches(6.85)
+    cw = int((Inches(12.3) - gap_x * (cols - 1)) / cols)
+    ch = min(Inches(1.05), int((area_bottom - area_top - gap_y * (rows - 1)) / rows))
+    top = area_top + (area_bottom - area_top - (rows * ch + (rows - 1) * gap_y)) // 2
+    for i, (name, reg) in enumerate(members):
+        c, r = divmod(i, rows)
+        x = Inches(0.5) + c * (cw + gap_x)
+        y = top + r * (ch + gap_y)
+        self._member_card(s, x, y, cw, ch, i + 1, name, reg)
+    return s
+
+
+AnimDeck._member_card = _member_card
+AnimDeck.presenters = _presenters
 AnimDeck.note = _note
 AnimDeck.analogy = _analogy
 AnimDeck.quiz = _quiz

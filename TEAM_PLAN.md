@@ -12,14 +12,14 @@ Slide numbers refer to the current decks. Write your name in the table and commi
 
 | # | Name | MC lesson | RTS lesson | MC project | RTS project |
 |---|---|---|---|---|---|
-| 1 | _______ | 1–8: intro, short forms, §5.1 threats + analogy | 47–56: §5.10 worked calculations, conclusions | 1–2: opening (host) | 8: **demo** MP 5.3 checkpointing |
-| 2 | _______ | 9–13: SIM swap, case studies, jamming, quiz, recap | 40–46: ML, quantization, edge, Byzantine | 3: MP 5.1 how it works | 9–10: results + conclusions (host) |
-| 3 | _______ | 14–20: challenge-response, GSM A3/A8/A5, UMTS AKA, 3G additions | 35–39: §5.6 formal verification, timed automata | 4: **demo** MP 5.1 auth + IDS | 7: MP 5.3 how it works |
-| 4 | _______ | 21–28: evolution, 5G SUCI, AES-CTR, XOR example, quizzes | 26–34: §5.4–5.5 security, Stuxnet, defence in depth | 9–10: results + conclusions (host) | 6: **demo** MP 5.2 NMR sweep |
-| 5 | _______ | 29–36: §5.3 core network, firewalls, IDS, zero trust | 19–25: §5.3 safety standards, ASIL example | 5: MP 5.2 how it works | 3: MP 5.1 how it works |
-| 6 | _______ | 37–44: §5.4 eSIM, §5.5 malware, m-commerce | 13–18: §5.2 metrics, availability example | 6: **demo** MP 5.2 malware matrix | 4: **demo** MP 5.1 TMR + watchdog |
-| 7 | _______ | 45–50: MDM, ownership models, quiz, recap, §5.7 intro | 8–12: redundancy, TMR, quiz, recap | 7: MP 5.3 how it works | 5: MP 5.2 how it works |
-| 8 | _______ | 51–57: privacy laws, quiz, recap, conclusions, review | 1–7: intro, short forms, §5.1 fault classes | 8: **demo** MP 5.3 privacy checker | 1–2: opening (host) |
+| 1 | _______ | 1–9: intro, presenters, short forms, §5.1 threats + analogy | 48–57: §5.10 worked calculations, conclusions | 1–3: opening, presenters (host) | 11: **demo** MP 5.3 checkpointing |
+| 2 | _______ | 10–14: SIM swap, case studies, jamming, quiz, recap | 41–47: ML, quantization, edge, Byzantine | 4: MP 5.1 how it works | 12–13: results + conclusions (host) |
+| 3 | _______ | 15–21: challenge-response, GSM A3/A8/A5, UMTS AKA, 3G additions | 36–40: §5.6 formal verification, timed automata | 5: **demo** MP 5.1 auth + IDS | 10: MP 5.3 how it works |
+| 4 | _______ | 22–29: evolution, 5G SUCI, AES-CTR, XOR example, quizzes | 27–35: §5.4–5.5 security, Stuxnet, defence in depth | 10–11: results + conclusions (host) | 8–9: **demo** MP 5.2 NMR sweep |
+| 5 | _______ | 30–37: §5.3 core network, firewalls, IDS, zero trust | 20–26: §5.3 safety standards, ASIL example | 6: MP 5.2 how it works | 4: MP 5.1 how it works |
+| 6 | _______ | 38–45: §5.4 eSIM, §5.5 malware, m-commerce | 14–19: §5.2 metrics, availability example | 7: **demo** MP 5.2 malware matrix | 5–6: **demo** MP 5.1 TMR + watchdog |
+| 7 | _______ | 46–51: MDM, ownership models, quiz, recap, §5.7 intro | 9–13: redundancy, TMR, quiz, recap | 8: MP 5.3 how it works | 7: MP 5.2 how it works |
+| 8 | _______ | 52–58: privacy laws, quiz, recap, conclusions, review | 1–8: intro, presenters, short forms, §5.1 fault classes | 9: **demo** MP 5.3 privacy checker | 1–3: opening, presenters (host) |
 
 **Why this split:**
 - **Balanced load.** Everyone teaches in both lessons and presents in both project decks. Hosting, "How it works" slides and demos are spread out, so nobody does two demos in the same deck.
@@ -34,26 +34,26 @@ Slide numbers refer to the current decks. Write your name in the table and commi
 
 | Deck | Slide | Presenter | Command (from repo root) |
 |---|---|---|---|
-| MC | 4 | #3 | `cd MC_Mobile_Communications/mp5_1_auth_ids && python3 auth_sim.py && python3 ids_sim.py` |
-| MC | 6 | #6 | `cd MC_Mobile_Communications/mp5_2_malware_matrix && python3 malware_matrix.py` |
-| MC | 8 | #8 | `cd MC_Mobile_Communications/mp5_3_privacy_checklist && python3 privacy_checker.py app_profile.json` |
-| RTS | 4 | #6 | `cd RTS_Real_Time_Systems/mp5_1_tmr_watchdog && python3 reliability_sim.py` |
-| RTS | 6 | #4 | `cd RTS_Real_Time_Systems/mp5_2_montecarlo_nmr && python3 nmr_sweep.py` |
-| RTS | 8 | #1 | `cd RTS_Real_Time_Systems/mp5_3_checkpointing && python3 checkpoint_sim.py` |
+| MC | 5 | #3 | `cd MC_Mobile_Communications/mp5_1_auth_ids && python3 auth_sim.py && python3 ids_sim.py` |
+| MC | 7 | #6 | `cd MC_Mobile_Communications/mp5_2_malware_matrix && python3 malware_matrix.py` |
+| MC | 9 | #8 | `cd MC_Mobile_Communications/mp5_3_privacy_checklist && python3 privacy_checker.py app_profile.json` |
+| RTS | 5 | #6 | `cd RTS_Real_Time_Systems/mp5_1_tmr_watchdog && python3 reliability_sim.py` |
+| RTS | 8 | #4 | `cd RTS_Real_Time_Systems/mp5_2_montecarlo_nmr && python3 nmr_sweep.py` |
+| RTS | 11 | #1 | `cd RTS_Real_Time_Systems/mp5_3_checkpointing && python3 checkpoint_sim.py` |
 
 Whoever presents the "How it works" slide hands over to the demo presenter on the next slide. Agree in advance whose laptop runs the demos.
 
 ## Decks
-- MC lesson: `MC_Mobile_Communications/MC_Unit5_Teaching_Notes.pptx` (57 slides)
-- RTS lesson: `RTS_Real_Time_Systems/RTS_Unit5_Teaching_Notes.pptx` (56 slides)
-- MC project: `MC_Mobile_Communications/MC_Unit5_Presentation.pptx` (10 slides)
-- RTS project: `RTS_Real_Time_Systems/RTS_Unit5_Presentation.pptx` (10 slides)
+- MC lesson: `MC_Mobile_Communications/MC_Unit5_Teaching_Notes.pptx` (58 slides)
+- RTS lesson: `RTS_Real_Time_Systems/RTS_Unit5_Teaching_Notes.pptx` (57 slides)
+- MC project: `MC_Mobile_Communications/MC_Unit5_Presentation.pptx` (11 slides)
+- RTS project: `RTS_Real_Time_Systems/RTS_Unit5_Presentation.pptx` (13 slides)
 
 ## Before the presentation (everyone)
 1. Clone the repo and run **both** demos you are linked to: your own, and the one right after your "How it works" slide. Check that the numbers match the "Results at a glance" slide.
 2. Read the **speaker notes** for your slides in Presenter View. They are your teaching script.
 3. Rehearse your **analogy** and **"Check your understanding"** slides. Ask the class to vote, then click to reveal.
-4. Learn the short forms in your parts (MC glossary slides 3–5, RTS 3–4).
+4. Learn the short forms in your parts (MC glossary slides 4–6, RTS 4–5).
 5. Learn the slide just before yours, so the handover is smooth.
 
 ## Timing guide

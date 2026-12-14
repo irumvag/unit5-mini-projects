@@ -14,6 +14,7 @@ import os
 import glossary_terms as G
 from build_decks import DIAG, ROOT
 from deck_kit import AnimDeck
+from team_members import PRESENTERS_NOTE, PRESENTERS_TITLE, TEAM
 
 MC_DIR = os.path.join(ROOT, "MC_Mobile_Communications")
 RTS_DIR = os.path.join(ROOT, "RTS_Real_Time_Systems")
@@ -27,6 +28,8 @@ def mc_notes():
     d.note("Open with the hook question. Ask the class: when you make a call, who could be listening? "
            "Collect a few answers (a neighbour, the operator, a hacker). This unit explains every place an attacker "
            "can strike a mobile network, and the defence each generation added.")
+    d.presenters(PRESENTERS_TITLE, TEAM)
+    d.note(PRESENTERS_NOTE)
     d.grid("What you will learn", [
         ("alert-triangle", "Threats", "Attacks on radio, device, core network and apps"),
         ("key", "Authentication", "How 2G → 5G prove identity and encrypt"),
@@ -394,6 +397,8 @@ def rts_notes():
             "Correct is not enough: it must be correct on time, even when things break", "server_room.jpg")
     d.note("Hook: an airbag that inflates correctly but 2 seconds late has failed. In real-time systems, a late answer is a wrong "
            "answer. This unit is about keeping answers correct AND on time when hardware breaks or attackers interfere.")
+    d.presenters(PRESENTERS_TITLE, TEAM)
+    d.note(PRESENTERS_NOTE)
     d.grid("What you will learn", [
         ("cpu", "Fault tolerance", "Faults, redundancy, TMR, MTBF / MTTR"),
         ("file-certificate", "Safety standards", "SIL, ASIL, DAL and a braking case study"),

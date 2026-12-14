@@ -7,6 +7,7 @@ import os
 
 from build_decks import DIAG, ROOT
 from deck_kit import AnimDeck
+from team_members import PRESENTERS_TITLE, TEAM
 
 MC = os.path.join(ROOT, "MC_Mobile_Communications")
 RTS = os.path.join(ROOT, "RTS_Real_Time_Systems")
@@ -16,6 +17,7 @@ def mc_project():
     d = AnimDeck("Mobile Communications · Unit 5 Mini Projects")
     d.title("Securing the Mobile Network", "Mobile Communications — Mini Projects 5.1 · 5.2 · 5.3",
             "Three labs, three live demos", "cell_tower.jpg")
+    d.presenters(PRESENTERS_TITLE, TEAM)
     d.grid("What we built", [
         ("shield-lock", "5.1 Auth + IDS", "AKA-style login and a signaling attack detector"),
         ("bug", "5.2 Malware matrix", "6 real cases × OS / store / MDM controls"),
@@ -63,6 +65,7 @@ def rts_project():
     d = AnimDeck("Real-Time Systems · Unit 5 Mini Projects")
     d.title("Surviving Faults on a Deadline", "Real-Time Systems — Mini Projects 5.1 · 5.2 · 5.3",
             "Three simulations, three live demos", "server_room.jpg")
+    d.presenters(PRESENTERS_TITLE, TEAM)
     d.grid("What we built", [
         ("cpu", "5.1 TMR + watchdog", "MTBF lever (redundancy) vs MTTR lever (recovery)"),
         ("chart-dots", "5.2 Monte Carlo NMR", "Simplex vs TMR / 5MR / 7MR across failure rates"),

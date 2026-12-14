@@ -37,14 +37,14 @@ Who presents what: see [TEAM_PLAN.md](TEAM_PLAN.md) (8 members; everyone teaches
 
 - **Teaching decks** (`*_Teaching_Notes.pptx`): lessons, not just slides. Each section follows: section question → content → *Think of it like…* analogy → worked example → *Check your understanding* quiz (vote, then click to reveal the answer and why) → *Key takeaways*. Open **Presenter View** to read the teaching script in the speaker notes.
 - Also: these cover the Unit 5 lecture notes section by section. Every slide fades in. Flow steps, cards and bullet points appear one at a time as you click, so explain each one before clicking to the next.
-- **Project decks** (`*_Presentation.pptx`): 10 slides per course. Each project has a "How it works" slide, then a **LIVE DEMO** slide showing the exact command. On the demo slide, switch to a terminal opened at the repo root and run the command (`cd <folder>` first). Then come back for the results slide.
+- **Project decks** (`*_Presentation.pptx`): 11 slides for MC, 13 for RTS; slide 2 lists the presenters. Each project has a "How it works" slide, then a **LIVE DEMO** slide showing the exact command. On the demo slide, switch to a terminal opened at the repo root and run the command (`cd <folder>` first). Then come back for the results slide.
 
 ## Repository map
 
 | Path | What it is |
 |---|---|
-| `MC_Mobile_Communications/` | MC projects · `MC_Unit5_Teaching_Notes.pptx` (57-slide lesson: analogies, quizzes, worked examples, recaps, speaker notes on every slide) · `MC_Unit5_Presentation.pptx` (10-slide project deck with live demos) |
-| `RTS_Real_Time_Systems/` | RTS projects · `RTS_Unit5_Teaching_Notes.pptx` (56-slide lesson: analogies, quizzes, worked examples, recaps, speaker notes on every slide) · `RTS_Unit5_Presentation.pptx` (10-slide project deck with live demos) |
+| `MC_Mobile_Communications/` | MC projects · `MC_Unit5_Teaching_Notes.pptx` (58-slide lesson: presenters, analogies, quizzes, worked examples, recaps, speaker notes on every slide) · `MC_Unit5_Presentation.pptx` (11-slide project deck with presenters and live demos) |
+| `RTS_Real_Time_Systems/` | RTS projects · `RTS_Unit5_Teaching_Notes.pptx` (57-slide lesson: presenters, analogies, quizzes, worked examples, recaps, speaker notes on every slide) · `RTS_Unit5_Presentation.pptx` (13-slide project deck with presenters, live demos and result screenshots) |
 | `Unit5_Mini_Projects_Report.docx` | Full write-up: plan, method, results, lab answers, all code |
 | `make_visuals.py` | Draws the explanatory diagrams in `assets/diagrams/` |
 | `build_decks.py` | Builds all four decks (calls `project_decks.py` + `teach_decks.py`) |
